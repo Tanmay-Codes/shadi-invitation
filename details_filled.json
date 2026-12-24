@@ -1,0 +1,257 @@
+{
+  "_help": "Edit this file to change everything on the website. Every text has an 'en' (English) and 'hi' (Hindi) version. Dates are YYYY-MM-DD, times are 24-hour HH:MM (India time).",
+  "siteTitle": {
+    "en": "Tanmay Weds Sonal",
+    "hi": "तनमय संग सोनल"
+  },
+  "theme": {
+    "_help": "Optional colour overrides as HSL triplets, e.g. \"36 96% 55%\". Leave an entry out to keep the default.",
+    "primary": "36 96% 55%",
+    "secondary": "340 70% 48%",
+    "background": "330 70% 8%"
+  },
+  "couple": {
+    "groom": {
+      "en": "Hridayansh Tanmay Agrawal",
+      "hi": "हृदयांश तनमय अग्रवाल"
+    },
+    "bride": {
+      "en": "Hridayakarnika Sonal Gupta",
+      "hi": "हृदयकर्णिका सोनल गुप्ता"
+    },
+    "weds": {
+      "en": "weds",
+      "hi": "संग"
+    }
+  },
+  "blessing": {
+    "line1": {
+      "en": "|| Shri Ganeshaya Namah ||",
+      "hi": "॥ श्री गणेशाय नमः ॥"
+    },
+    "line2": {
+      "en": "With the blessings of Lord Ganesha and our elders",
+      "hi": "श्री गणेश जी एवं बड़ों के आशीर्वाद से"
+    }
+  },
+  "invitation": {
+    "heading": {
+      "en": "You are warmly invited",
+      "hi": "आप सादर आमंत्रित हैं"
+    },
+    "body": {
+      "en": "With the blessings of the Almighty and our elders, we invite you and your family to the wedding of Hridayansh Tanmay, son of Smt. Renu and Shri Rahul Agrawal, and Hridayakarnika Sonal, daughter of Smt. Saroj and Shri Paras Nath Gupta. Please join us and bless the couple.",
+      "hi": "परमपिता परमेश्वर एवं बड़ों के आशीर्वाद से, श्रीमती रेणु एवं श्री राहुल अग्रवाल के सुपुत्र हृदयांश तनमय तथा श्रीमती सरोज एवं श्री पारस नाथ गुप्ता की सुपुत्री हृदयकर्णिका सोनल के शुभ विवाह में आप सपरिवार सादर आमंत्रित हैं। कृपया पधारकर नवयुगल को अपना शुभाशीर्वाद प्रदान करें।"
+    },
+    "extra": {
+      "en": "Haldi: 18 January 2027. Wedding celebrations: 20 January 2027 at Shubham Banquet, New Jhunsi, Prayagraj.",
+      "hi": "हल्दी रस्म: 18 जनवरी 2027। विवाह समारोह: 20 जनवरी 2027, शुभम बैंक्वेट, न्यू झूंसी, प्रयागराज।"
+    }
+  },
+  "inviters": {
+    "heading": {
+      "en": "With love and blessings from the families",
+      "hi": "स्नेह एवं आशीर्वाद सहित परिवारजन"
+    },
+    "list": [
+      {
+        "role": {
+          "en": "Groom’s Parents",
+          "hi": "वर के माता-पिता"
+        },
+        "names": {
+          "en": "Smt. Renu Agrawal & Shri Rahul Agrawal",
+          "hi": "श्रीमती रेणु अग्रवाल एवं श्री राहुल अग्रवाल"
+        }
+      },
+      {
+        "role": {
+          "en": "Welcoming the guests",
+          "hi": "स्वागताकांक्षी"
+        },
+        "names": {
+          "en": "Smt. Mohini Agrawal",
+          "hi": "श्रीमती मोहिनी अग्रवाल"
+        }
+      },
+      {
+        "role": {
+          "en": "With best wishes",
+          "hi": "विनीत"
+        },
+        "names": {
+          "en": "Renu & Rahul Agrawal",
+          "hi": "रेणु एवं राहुल अग्रवाल"
+        }
+      },
+      {
+        "role": {
+          "en": "Awaiting your presence",
+          "hi": "दर्शनाभिलाषी"
+        },
+        "names": {
+          "en": "Tarun Agrawal (Senior Advocate), Er. Amogh Agrawal & Shivani Agrawal",
+          "hi": "तरुण अग्रवाल (सीनियर एडवोकेट), इंजी. अमोघ अग्रवाल एवं शिवानी अग्रवाल"
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "haldi",
+      "icon": "🌼",
+      "title": {
+        "en": "Haldi Ceremony",
+        "hi": "हल्दी रस्म"
+      },
+      "date": "2027-01-18",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": {
+        "en": "Rajat Niwas, Mirapur, Prayagraj",
+        "hi": "रजत निवास, मीरापुर, प्रयागराज"
+      },
+      "address": "Rajat Niwas, Mirapur, Prayagraj, Uttar Pradesh, India",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rajat%20Niwas%2C%20Mirapur%2C%20Prayagraj%2C%20Uttar%20Pradesh%2C%20India",
+      "description": {
+        "en": "Join us for the auspicious Haldi ceremony.",
+        "hi": "हल्दी की शुभ रस्म।"
+      },
+      "quote": {
+        "en": "With joy in our hearts, we celebrate together.",
+        "hi": "मंगलमय अवसर पर सपरिवार पधारकर उत्सव की शोभा बढ़ाएँ।"
+      },
+      "dress": {
+        "en": "Traditional festive attire",
+        "hi": "पारंपरिक एवं उत्सवी परिधान"
+      }
+    },
+    {
+      "id": "ghudchaadi",
+      "icon": "🐎",
+      "title": {
+        "en": "Ghudchadhi & Baraat",
+        "hi": "घुड़चढ़ी एवं बारात"
+      },
+      "date": "2027-01-20",
+      "start": "11:00",
+      "end": "13:00",
+      "venue": {
+        "en": "Shubham Banquet, New Jhunsi, Prayagraj",
+        "hi": "शुभम बैंक्वेट, न्यू झूंसी, प्रयागराज"
+      },
+      "address": "Shubham Banquet, New Jhunsi, near High Court, Prayagraj, Uttar Pradesh, India",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shubham%20Banquet%2C%20New%20Jhunsi%2C%20near%20High%20Court%2C%20Prayagraj%2C%20Uttar%20Pradesh%2C%20India",
+      "description": {
+        "en": "Ghudchadhi and the wedding procession begin at 11:00 AM, followed by lunch at 1:00 PM.",
+        "hi": "प्रातः 11:00 बजे घुड़चढ़ी एवं बारात। दोपहर 1:00 बजे भोजन।"
+      },
+      "quote": {
+        "en": "With joy in our hearts, we celebrate together.",
+        "hi": "मंगलमय अवसर पर सपरिवार पधारकर उत्सव की शोभा बढ़ाएँ।"
+      },
+      "dress": {
+        "en": "Traditional festive attire",
+        "hi": "पारंपरिक एवं उत्सवी परिधान"
+      }
+    },
+    {
+      "id": "jaymala",
+      "icon": "💐",
+      "title": {
+        "en": "Jaymala & Pheras",
+        "hi": "जयमाला एवं फेरे"
+      },
+      "date": "2027-01-20",
+      "start": "15:00",
+      "end": "17:00",
+      "venue": {
+        "en": "Shubham Banquet, New Jhunsi, Prayagraj",
+        "hi": "शुभम बैंक्वेट, न्यू झूंसी, प्रयागराज"
+      },
+      "address": "Shubham Banquet, New Jhunsi, near High Court, Prayagraj, Uttar Pradesh, India",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shubham%20Banquet%2C%20New%20Jhunsi%2C%20near%20High%20Court%2C%20Prayagraj%2C%20Uttar%20Pradesh%2C%20India",
+      "description": {
+        "en": "Jaymala and the sacred wedding pheras at 3:00 PM.",
+        "hi": "अपराह्न 3:00 बजे जयमाला एवं फेरे।"
+      },
+      "quote": {
+        "en": "With joy in our hearts, we celebrate together.",
+        "hi": "मंगलमय अवसर पर सपरिवार पधारकर उत्सव की शोभा बढ़ाएँ।"
+      },
+      "dress": {
+        "en": "Traditional festive attire",
+        "hi": "पारंपरिक एवं उत्सवी परिधान"
+      }
+    },
+    {
+      "id": "wedding",
+      "icon": "🪔",
+      "title": {
+        "en": "Wedding Ceremony",
+        "hi": "शुभ विवाह समारोह"
+      },
+      "date": "2027-01-20",
+      "start": "19:00",
+      "end": "21:00",
+      "venue": {
+        "en": "Shubham Banquet, New Jhunsi, Prayagraj",
+        "hi": "शुभम बैंक्वेट, न्यू झूंसी, प्रयागराज"
+      },
+      "address": "Shubham Banquet, New Jhunsi, near High Court, Prayagraj, Uttar Pradesh, India",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shubham%20Banquet%2C%20New%20Jhunsi%2C%20near%20High%20Court%2C%20Prayagraj%2C%20Uttar%20Pradesh%2C%20India",
+      "description": {
+        "en": "Wedding celebrations begin at 7:00 PM.",
+        "hi": "शुभ विवाह समारोह सायं 7:00 बजे से।"
+      },
+      "quote": {
+        "en": "With joy in our hearts, we celebrate together.",
+        "hi": "मंगलमय अवसर पर सपरिवार पधारकर उत्सव की शोभा बढ़ाएँ।"
+      },
+      "dress": {
+        "en": "Traditional festive attire",
+        "hi": "पारंपरिक एवं उत्सवी परिधान"
+      }
+    }
+  ],
+  "rsvp": {
+    "heading": {
+      "en": "Will you join the baraat?",
+      "hi": "क्या आप बारात में शामिल होंगे?"
+    },
+    "subheading": {
+      "en": "Tell us you're coming — and shower the couple with flowers!",
+      "hi": "हमें बताइए कि आप आ रहे हैं — और नवदंपति पर फूल बरसाइए!"
+    },
+    "deadline": {
+      "en": "Kindly RSVP before the wedding",
+      "hi": "कृपया विवाह से पूर्व अपनी उपस्थिति की सूचना दें"
+    },
+    "whatsappNumber": "919999999999",
+    "email": "rsvp@example.com",
+    "maxGuests": 10
+  },
+  "footer": {
+    "message": {
+      "en": "Your presence and blessings are our greatest gift",
+      "hi": "आपकी उपस्थिति एवं शुभाशीर्वाद ही हमारा सबसे बड़ा उपहार है"
+    },
+    "hashtag": "#TanmayWedsSonal",
+    "contacts": [
+      {
+        "name": {
+          "en": "Rahul Agrawal (Groom's father)",
+          "hi": "राहुल अग्रवाल (वर के पिता)"
+        },
+        "phone": "+919999999999"
+      },
+      {
+        "name": {
+          "en": "Renu Agrawal (Groom's mother)",
+          "hi": "रेणु अग्रवाल (वर की माता)"
+        },
+        "phone": "+919888888888"
+      }
+    ]
+  }
+}

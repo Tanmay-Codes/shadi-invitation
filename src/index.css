@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* shadcn theme tokens (HSL triplets). Override from details.json -> theme */
+:root {
+  --background: 330 70% 8%;
+  --foreground: 40 60% 94%;
+  --card: 335 55% 13%;
+  --card-foreground: 40 60% 94%;
+  --primary: 36 96% 55%;
+  --primary-foreground: 330 70% 10%;
+  --secondary: 340 70% 48%;
+  --secondary-foreground: 40 60% 96%;
+  --accent: 280 45% 22%;
+  --accent-foreground: 40 60% 94%;
+  --muted: 330 40% 16%;
+  --muted-foreground: 35 25% 72%;
+  --border: 36 60% 40% / 0.35;
+  --input: 36 60% 40% / 0.5;
+  --ring: 36 96% 55%;
+  --gold: 43 80% 62%;
+  --radius: 1.25rem;
+  --enter-distance: 22px;
+  --enter-duration: 0.9s;
+  --enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { border-color: hsl(var(--border)); -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: Mukta, system-ui, sans-serif;
+  background: hsl(var(--background)); color: hsl(var(--foreground));
+  overflow-x: hidden; min-height: 100svh;
+}
+.font-display { font-family: 'Yatra One', serif; }
+.gold-text {
+  background: linear-gradient(100deg, #fde68a, #f59e0b 40%, #fbbf24 60%, #fff3c4);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.section-title { color: hsl(var(--gold)); }
+.preserve-3d { transform-style: preserve-3d; }
+.glass { background: hsl(var(--card) / 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+@keyframes flicker { 0%,100% { transform: scale(1) rotate(-1deg); opacity: 1 } 40% { transform: scale(1.05,.96) rotate(1deg); opacity: .9 } 70% { transform: scale(.97,1.04) rotate(-0.5deg); opacity: 1 } }
+.flame { animation: flicker 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes sway { 0%,100% { transform: rotate(-1.5deg) } 50% { transform: rotate(1.5deg) } }
+.sway { animation: sway 6.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes hint-rise { 0%,100% { transform: translateY(0); opacity: .5 } 50% { transform: translateY(-4px); opacity: 1 } }
+.hint-caret { animation: hint-rise 2.6s var(--enter-ease) infinite; }
+.wedding-doodle, .event-scene { filter: drop-shadow(0 3px 12px rgb(251 191 36 / .14)); overflow: visible; flex-shrink: 0; }
+.doodle-flower { animation: flower-glow 4.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.doodle-petal { animation: petal-drift 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.petal-two { animation-delay: -3.4s; }
+.doodle-sparkle { animation: sparkle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.event-quote { border-block: 1px solid rgb(122 18 55 / .22); padding: .45rem .25rem; color: #7a1237; }
+.deck { perspective: 1400px; touch-action: pan-y; }
+.deck-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 1.05rem 0.95rem 3.1rem;
+  box-sizing: border-box;
+  border-radius: 1.35rem;
+  transform-origin: 50% 92%;
+  will-change: transform;
+  box-shadow:
+    inset 0 0 0 2px #c9a227,
+    inset 0 0 0 8px #7a1237,
+    inset 0 0 0 9px #e8c56a,
+    0 18px 36px -16px rgb(0 0 0 / .5);
+}
+.wedding-paper {
+  background-color: #f6e4c4;
+  background-image:
+    radial-gradient(circle at 50% 6%, rgb(251 191 36 / .16), transparent 38%),
+    repeating-linear-gradient(0deg, rgb(122 18 55 / .03) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #fffaf0 0%, #f6e4c4 100%);
+  color: #5b0f2b;
+}
+.wedding-paper::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgb(201 162 39 / .55);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.phere-back { opacity: 0; animation: phere-back 15s ease-in-out infinite; transform-box: view-box; }
+.phere-front { opacity: 0; animation: phere-front 15s ease-in-out infinite; transform-box: view-box; }
+.yag-flame { transform-box: fill-box; transform-origin: 50% 100%; }
+.yag-flame-one { animation: yag-flicker 2s ease-in-out infinite alternate; }
+.yag-flame-two { animation: yag-flicker 1.5s ease-in-out infinite alternate-reverse; }
+.mandap-sparkle { animation: sparkle 3.2s ease-in-out infinite; }
+.mandap-sparkle-late { animation-delay: -1.6s; }
+.ghud-horse { animation: horse-bob 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.ghud-tail { animation: horse-tail 3.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0 50%; }
+.ghud-walker { animation: ghud-walk 7s ease-in-out infinite; }
+.ghud-step { animation: ghud-step .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+.ghud-step-one { animation-delay: -.25s; }
+.ghud-step-two { animation-delay: -.5s; }
+.ghud-rider { animation: ghud-mount 7s ease-in-out infinite; }
+.ghud-sparkle { animation: sparkle 3.2s ease-in-out infinite; }
+.varmala-bride { animation: couple-lean 7s ease-in-out infinite; transform-box: view-box; transform-origin: 96px 70px; }
+.varmala-groom { animation: couple-lean 7s ease-in-out infinite reverse; transform-box: view-box; transform-origin: 184px 70px; }
+.varmala-loop { animation: garland-settle 7s ease-in-out infinite; transform-box: view-box; transform-origin: center; }
+.varmala-bloom { animation: flower-glow 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.varmala-heart { animation: heart-beat 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.varmala-glint { animation: sparkle 3.2s ease-in-out infinite; }
+@keyframes flower-glow { from { opacity: .75; transform: scale(.94) } to { opacity: 1; transform: scale(1.06) } }
+@keyframes petal-drift { 0%,100% { transform: translate(0,0) rotate(0); opacity: .6 } 50% { transform: translate(4px,6px) rotate(16deg); opacity: .95 } }
+@keyframes sparkle { 0%,100% { opacity: .55; transform: scale(.92) } 50% { opacity: 1; transform: scale(1.08) } }
+@keyframes phere-back {
+  0%,100% { opacity: 0; transform: translate(-28px,6px) scale(.94) }
+  8% { opacity: 1; transform: translate(-28px,6px) scale(.94) }
+  29% { opacity: .82; transform: translate(0,-14px) scale(.78) }
+  45% { opacity: 1; transform: translate(28px,6px) scale(.94) }
+  50% { opacity: 0; transform: translate(28px,6px) scale(.94) }
+}
+@keyframes phere-front {
+  0%,48% { opacity: 0; transform: translate(28px,6px) scale(.94) }
+  53% { opacity: 1; transform: translate(28px,6px) scale(.98) }
+  76% { opacity: 1; transform: translate(0,16px) scale(1.1) }
+  96% { opacity: 1; transform: translate(-28px,6px) scale(.94) }
+  100% { opacity: 0; transform: translate(-28px,6px) scale(.94) }
+}
+@keyframes yag-flicker { from { transform: scale(.94,.96) rotate(-2deg) } to { transform: scale(1.04,1.06) rotate(2deg) } }
+@keyframes horse-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-1px) } }
+@keyframes horse-tail { from { transform: rotate(-4deg) } to { transform: rotate(5deg) } }
+@keyframes ghud-walk { 0%,5% { opacity: 1; transform: translateX(48px) } 36% { opacity: 1; transform: translateX(-64px) } 44%,100% { opacity: 0; transform: translateX(-70px) } }
+@keyframes ghud-step { to { transform: rotate(14deg) } }
+@keyframes ghud-mount { 0%,32% { opacity: 0; transform: translateY(8px) } 42% { opacity: 1; transform: translateY(-3px) } 50%,100% { opacity: 1; transform: translateY(0) } }
+@keyframes couple-lean { 0%,30%,100% { transform: rotate(0) } 45%,70% { transform: rotate(3deg) } }
+@keyframes garland-settle { 0%,12% { opacity: 0; transform: translateY(-10px) scale(.8) } 28%,82% { opacity: 1; transform: translateY(0) scale(1) } 100% { opacity: 0; transform: translateY(4px) scale(.9) } }
+@keyframes heart-beat { 0%,100% { transform: scale(.96); opacity: .75 } 50% { transform: scale(1.06); opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  .flame, .sway, .hint-caret, .doodle-flower, .doodle-petal, .doodle-sparkle, .phere-back, .phere-front, .yag-flame,
+  .mandap-sparkle, .ghud-horse, .ghud-tail, .ghud-walker, .ghud-step, .ghud-rider, .ghud-sparkle,
+  .varmala-bride, .varmala-groom, .varmala-loop, .varmala-bloom, .varmala-heart, .varmala-glint { animation: none }
+  .ghud-walker { display: none; }
+  .phere-front { opacity: 1; }
+  html { scroll-behavior: auto }
+}
