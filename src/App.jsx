@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ ignoreMobileResize: true }) // stops phone address-bar show/hide from re-triggering layout
 
 export default function App() {
-  const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'en')
+  const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'hi')
   const [opened, setOpened] = useState(false)
   const [musicPlaying, setMusicPlaying] = useState(false)
   const [musicError, setMusicError] = useState('')
@@ -97,9 +97,9 @@ export default function App() {
             >
               {musicPlaying ? <Volume2 size={18} /> : <VolumeX size={18} />}
             </button>
-            <div className="flex overflow-hidden rounded-full border border-gold/25 bg-background/50 text-xs backdrop-blur-md">
+            <div className="flex overflow-hidden rounded-full border border-gold/25 bg-background/50 text-sm backdrop-blur-md">
               {[['en', 'EN'], ['hi', 'हिं']].map(([k, l]) => (
-                <button key={k} onClick={() => setLang(k)} className={`px-3 py-1.5 font-semibold transition-colors ${lang === k ? 'bg-primary text-primary-foreground' : ''}`}>{l}</button>
+                <button key={k} onClick={() => setLang(k)} className={`min-h-10 px-3.5 py-2 font-semibold transition-colors ${lang === k ? 'bg-primary text-primary-foreground' : ''}`}>{l}</button>
               ))}
             </div>
           </div>

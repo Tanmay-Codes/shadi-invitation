@@ -24,16 +24,25 @@
   --enter-distance: 22px;
   --enter-duration: 0.9s;
   --enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-body: Mukta, system-ui, sans-serif;
+  --font-display: "Yatra One", serif;
+}
+html[lang="hi"] {
+  --font-body: "Tiro Devanagari Hindi", Mukta, serif;
+  --font-display: "Tiro Devanagari Hindi", "Yatra One", serif;
 }
 
 * { border-color: hsl(var(--border)); -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 body {
-  margin: 0; font-family: Mukta, system-ui, sans-serif;
+  margin: 0; font-family: var(--font-body);
   background: hsl(var(--background)); color: hsl(var(--foreground));
   overflow-x: hidden; min-height: 100svh;
+  font-size: 17px; line-height: 1.6;
 }
-.font-display { font-family: 'Yatra One', serif; }
+html[lang="hi"] body { font-size: 18px; line-height: 1.75; }
+.font-display { font-family: var(--font-display); }
+html[lang="hi"] .font-display { letter-spacing: 0; line-height: 1.4; }
 .gold-text {
   background: linear-gradient(100deg, #fde68a, #f59e0b 40%, #fbbf24 60%, #fff3c4);
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -52,13 +61,13 @@ body {
 .doodle-petal { animation: petal-drift 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .petal-two { animation-delay: -3.4s; }
 .doodle-sparkle { animation: sparkle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.event-quote { border-block: 1px solid rgb(122 18 55 / .22); padding: .45rem .25rem; color: #7a1237; }
+.event-quote { border-block: 1px solid rgb(122 18 55 / .22); padding: .55rem .35rem; color: #7a1237; }
 .deck { perspective: 1400px; touch-action: pan-y; }
 .deck-card {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  padding: 1.05rem 0.95rem 3.1rem;
+  padding: 1.15rem 1.05rem 3rem;
   box-sizing: border-box;
   border-radius: 1.35rem;
   transform-origin: 50% 92%;

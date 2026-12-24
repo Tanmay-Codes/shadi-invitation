@@ -31,7 +31,7 @@ export default function Invitation({ details }) {
         <div className="inv-grid mt-6 grid gap-4">
           {inviters.list.map((p, i) => (
             <Card key={i} className="inv-card glass p-5 text-center">
-              <p className="text-xs text-primary">{t(p.role)}</p>
+              <p className="text-base text-primary">{t(p.role)}</p>
               <p className="mt-2 font-display text-xl leading-snug">{t(p.names)}</p>
             </Card>
           ))}

@@ -36,24 +36,24 @@ function EventCard({ ev, couple, front }) {
       <div className="event-card-content relative z-[1] flex h-full flex-col">
         <header className="flex flex-col items-center text-center">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#7a1237] text-3xl ring-2 ring-[#e8c56a]" aria-hidden="true">{ev.icon}</span>
-          <h3 className="mt-2 font-display text-xl leading-tight text-[#7a1237]">{t(ev.title)}</h3>
-          <Badge className="mt-2 border-[#c9a227]/70 bg-[#7a1237]/10 text-[#7a1237]">{formatDate(ev.date, lang)}</Badge>
+          <h3 className="mt-2 font-display text-[1.65rem] leading-snug text-[#7a1237]">{t(ev.title)}</h3>
+          <Badge className="mt-2 border-[#c9a227]/70 bg-[#7a1237]/10 px-3.5 py-1.5 text-sm text-[#7a1237]">{formatDate(ev.date, lang)}</Badge>
         </header>
         <Scene />
-        <blockquote className="event-quote text-center text-[13px] leading-snug">“{t(ev.quote)}”</blockquote>
-        <p className="mt-1 text-center text-xs leading-snug text-[#7a1237]/70">{t(ev.description)}</p>
-        <div className="mt-2 grid gap-1.5 text-center text-sm">
-          <p className="text-[#5b0f2b]/80"><Clock size={16} className="mr-1.5 inline-block align-[-3px] text-[#b45309]" />{formatTime(ev.start, lang)} – {formatTime(ev.end, lang)}</p>
+        <blockquote className="event-quote text-center text-[1.05rem] leading-relaxed">“{t(ev.quote)}”</blockquote>
+        <p className="mt-2 text-center text-base leading-relaxed text-[#7a1237]/80">{t(ev.description)}</p>
+        <div className="mt-3 grid gap-2.5 text-center text-[1.05rem] leading-relaxed">
+          <p className="text-[#5b0f2b]"><Clock size={20} className="mr-1.5 inline-block align-[-4px] text-[#b45309]" />{formatTime(ev.start, lang)} – {formatTime(ev.end, lang)}</p>
           <p>
-            <MapPin size={16} className="mr-1.5 inline-block align-[-3px] text-[#b45309]" />
+            <MapPin size={20} className="mr-1.5 inline-block align-[-4px] text-[#b45309]" />
             <span>{t(ev.venue)}</span>
-            <span className="mt-0.5 block text-xs text-[#7a1237]/65">{ev.address}</span>
+            <span className="mt-1 block text-base leading-relaxed text-[#7a1237]/75">{ev.address}</span>
           </p>
-          <p className="text-xs text-[#7a1237]/70"><Shirt size={14} className="mr-1.5 inline-block align-[-2px] text-[#b45309]" />{t(ev.dress)}</p>
+          <p className="text-base leading-relaxed text-[#7a1237]/80"><Shirt size={18} className="mr-1.5 inline-block align-[-3px] text-[#b45309]" />{t(ev.dress)}</p>
         </div>
-        <div className="mt-auto flex flex-wrap items-center justify-center gap-2 pb-2 pt-3">
-          <Button asChild size="sm"><a href={googleCalendarUrl(ev, t, couple)} target="_blank" rel="noreferrer"><CalendarPlus size={16} />{t({ en: 'Add to Calendar', hi: 'कैलेंडर में जोड़ें' })}</a></Button>
-          <Button asChild size="sm" variant="outline" className="border-[#7a1237]/40 bg-white/40 text-[#5b0f2b] hover:bg-[#7a1237]/10"><a href={ev.mapUrl} target="_blank" rel="noreferrer"><MapPin size={16} />{t({ en: 'Locate venue', hi: 'मानचित्र पर देखें' })}</a></Button>
+        <div className="mt-auto flex flex-wrap items-center justify-center gap-2 pb-2 pt-4">
+          <Button asChild className="h-auto min-h-11 whitespace-normal px-4 py-2 text-base leading-snug"><a href={googleCalendarUrl(ev, t, couple)} target="_blank" rel="noreferrer"><CalendarPlus size={18} />{t({ en: 'Add to Calendar', hi: 'कैलेंडर में जोड़ें' })}</a></Button>
+          <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal border-[#7a1237]/40 bg-white/40 px-4 py-2 text-base leading-snug text-[#5b0f2b] hover:bg-[#7a1237]/10"><a href={ev.mapUrl} target="_blank" rel="noreferrer"><MapPin size={18} />{t({ en: 'Locate venue', hi: 'मानचित्र पर देखें' })}</a></Button>
         </div>
       </div>
     </article>
@@ -143,8 +143,8 @@ export default function Events({ details }) {
     <>
       <section id="events" ref={root} className="relative flex min-h-[100svh] flex-col items-center justify-center px-4 pb-32 pt-8">
         <h2 className="section-title w-full text-center font-display text-4xl">{t({ en: 'The Celebrations', hi: 'उत्सव कार्यक्रम' })}</h2>
-        <p className="mb-6 mt-1 w-full text-center text-xs text-muted-foreground">{t({ en: 'Swipe up to flip through the cards', hi: 'कार्ड पलटने के लिए ऊपर स्वाइप करें' })}</p>
-        <div ref={stageRef} className="deck relative w-[88vw] max-w-sm">
+        <p className="mb-6 mt-2 w-full text-center text-base text-muted-foreground">{t({ en: 'Swipe up to flip through the cards', hi: 'कार्ड पलटने के लिए ऊपर स्वाइप करें' })}</p>
+        <div ref={stageRef} className="deck relative w-[90vw] max-w-md">
           {evs.map((ev, i) => <EventCard key={ev.id} ev={ev} couple={details.couple} front={i === active} />)}
         </div>
         <div className="mt-6 flex items-center justify-center gap-1.5">
@@ -152,7 +152,7 @@ export default function Events({ details }) {
             <button key={e.id} onClick={() => goTo(i)} aria-label={t(e.title)} className={cn('h-2 rounded-full transition-all', i === active ? 'w-6 bg-primary' : 'w-2 bg-primary/30')} />
           ))}
         </div>
-        <p className="mt-2 w-full text-center text-xs text-muted-foreground">{evs[active].icon} {t(evs[active].title)} · {active + 1}/{evs.length}</p>
+        <p className="mt-3 w-full text-center text-base text-muted-foreground">{evs[active].icon} {t(evs[active].title)} · {active + 1}/{evs.length}</p>
       </section>
       <div className="px-5 pb-16 pt-8 text-center">
         <Button variant="outline" onClick={() => downloadIcs(evs, t, details.couple)}><Download size={16} />{t({ en: 'Save all events (.ics)', hi: 'सभी कार्यक्रम सेव करें (.ics)' })}</Button>

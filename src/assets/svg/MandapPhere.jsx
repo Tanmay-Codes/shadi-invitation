@@ -26,7 +26,7 @@ function CoupleFigures() {
 
 export default function MandapPhere() {
   return (
-    <svg className="event-scene mandap-scene mx-auto h-[104px] w-full max-w-[270px]" viewBox="0 0 280 140" aria-hidden="true" focusable="false">
+    <svg className="event-scene mandap-scene mx-auto h-[80px] w-full max-w-[270px]" viewBox="0 0 280 140" aria-hidden="true" focusable="false">
       <path d="M38 122V57a102 102 0 0 1 204 0v65M53 122V59a87 87 0 0 1 174 0v63" fill="none" stroke="#fbbf24" strokeWidth="2" opacity=".8" />
       <path d="M34 58q106-62 212 0M49 66q91-53 182 0" fill="none" stroke="#fb7185" strokeWidth="2" />
       <path d="M31 122h218" stroke="#fbbf24" strokeWidth="2" />
