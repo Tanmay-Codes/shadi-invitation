@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
-import { CalendarPlus, Clock, Download, MapPin, Shirt } from 'lucide-react'
+import { CalendarPlus, Clock, Download, MapPin, Shirt, X } from 'lucide-react'
 import { useLang } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -28,7 +28,52 @@ const pose = (depth, n, compact = false) => {
   }
 }
 
-function EventCard({ ev, couple, front }) {
+function embedSrc(html) {
+  return html?.match(/src=["']([^"']+)["']/i)?.[1] || ''
+}
+
+function MapModal({ ev, onClose }) {
+  const { t } = useLang()
+  const src = embedSrc(ev?.embeddedMap)
+  useEffect(() => {
+    if (!src) return
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [src, onClose])
+  if (!ev || !src) return null
+  return (
+    <div className="fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={t(ev.venue)}>
+      <button type="button" className="absolute inset-0 bg-black/70" aria-label={t({ en: 'Close map', hi: 'मानचित्र बंद करें' })} onClick={onClose} />
+      <div className="relative z-[1] flex h-[min(78svh,560px)] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-[#fffaf0] shadow-2xl sm:rounded-2xl">
+        <div className="flex items-center justify-between gap-3 border-b border-[#7a1237]/15 px-4 py-3">
+          <div className="min-w-0">
+            <p className="truncate font-display text-lg text-[#7a1237]">{t(ev.venue)}</p>
+            <p className="truncate text-sm text-[#7a1237]/70">{t(ev.title)}</p>
+          </div>
+          <Button type="button" variant="outline" size="icon" className="h-11 w-11 shrink-0 border-[#7a1237]/30 text-[#5b0f2b]" onClick={onClose} aria-label={t({ en: 'Close map', hi: 'मानचित्र बंद करें' })}>
+            <X size={20} />
+          </Button>
+        </div>
+        <iframe
+          title={t(ev.venue)}
+          src={src}
+          className="min-h-0 w-full flex-1 border-0"
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      </div>
+    </div>
+  )
+}
+
+function EventCard({ ev, couple, front, onOpenMap }) {
   const { t, lang } = useLang()
   const Scene = {
     ghudchaadi: GhudchadhiScene,
@@ -80,11 +125,14 @@ function EventCard({ ev, couple, front }) {
               {t({ en: 'Add to Calendar', hi: 'कैलेंडर में जोड़ें' })}
             </a>
           </Button>
-          <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal border-[#7a1237]/40 bg-white/40 px-3.5 py-2 text-base leading-snug text-[#5b0f2b] hover:bg-[#7a1237]/10">
-            <a href={ev.mapUrl} target="_blank" rel="noreferrer">
-              <MapPin size={18} />
-              {t({ en: 'Locate venue', hi: 'मानचित्र पर देखें' })}
-            </a>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-auto min-h-11 whitespace-normal border-[#7a1237]/40 bg-white/40 px-3.5 py-2 text-base leading-snug text-[#5b0f2b] hover:bg-[#7a1237]/10"
+            onClick={() => onOpenMap?.(ev)}
+          >
+            <MapPin size={18} />
+            {t({ en: 'Locate venue', hi: 'मानचित्र पर देखें' })}
           </Button>
         </div>
       </div>
@@ -99,6 +147,7 @@ export default function Events({ details }) {
   const stRef = useRef(null)
   const dRef = useRef(1)
   const [active, setActive] = useState(0)
+  const [mapEv, setMapEv] = useState(null)
   const evs = details.events
 
   useLayoutEffect(() => {
@@ -205,7 +254,7 @@ export default function Events({ details }) {
           {t({ en: 'Swipe up for the next celebration', hi: 'अगले उत्सव के लिए ऊपर स्वाइप करें' })}
         </p>
         <div ref={stageRef} className="deck relative w-full max-w-md min-h-0 shrink">
-          {evs.map((ev, i) => <EventCard key={ev.id} ev={ev} couple={details.couple} front={i === active} />)}
+          {evs.map((ev, i) => <EventCard key={ev.id} ev={ev} couple={details.couple} front={i === active} onOpenMap={setMapEv} />)}
         </div>
         <div className="mt-3 flex shrink-0 items-center justify-center gap-2 sm:mt-5" role="tablist" aria-label={t({ en: 'Events', hi: 'कार्यक्रम' })}>
           {evs.map((e, i) => (
@@ -233,6 +282,7 @@ export default function Events({ details }) {
       <div className="px-5 pb-16 pt-8 text-center">
         <Button variant="outline" onClick={() => downloadIcs(evs, t, details.couple)}><Download size={16} />{t({ en: 'Save all events (.ics)', hi: 'सभी कार्यक्रम सेव करें (.ics)' })}</Button>
       </div>
+      <MapModal ev={mapEv} onClose={() => setMapEv(null)} />
     </>
   )
 }
