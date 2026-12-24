@@ -109,7 +109,6 @@ export default function Hero({ details }) {
                   <span className="my-1 block font-body text-lg text-foreground/80">{t(couple.weds)}</span>
                   <span className="block">{t(couple.bride)}</span>
                 </h1>
-                <p className="mt-5 text-xs text-foreground/80">{first.date.split('-').reverse().slice(0, 2).join('/')} – {last.date.split('-').reverse().join('/')}</p>
               </div>
               <div className="l-near absolute inset-x-0 bottom-0 flex items-end justify-between px-5 pb-4">
                 <Mandala className="flame h-10 w-10 text-gold/80" />

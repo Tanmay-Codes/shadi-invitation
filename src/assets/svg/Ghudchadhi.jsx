@@ -1,6 +1,6 @@
 export default function Ghudchadhi() {
   return (
-    <svg className="event-scene ghudchadhi-scene mx-auto h-[84px] w-full max-w-[270px]" viewBox="0 0 280 140" aria-hidden="true" focusable="false">
+    <svg className="event-scene ghudchadhi-scene mx-auto h-[52px] w-full max-w-[200px] sm:h-[84px] sm:max-w-[270px]" viewBox="0 0 280 140" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="ghud-coat" x1="0" x2="1" y1="0" y2="1">
           <stop stopColor="#d39a61" />

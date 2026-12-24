@@ -40,8 +40,8 @@
       "hi": "आप सादर आमंत्रित हैं"
     },
     "body": {
-      "en": "With the blessings of the Almighty and our elders, we invite you and your family to the wedding of Hridayansh Tanmay, son of Smt. Renu and Shri Rahul Agrawal, and Hridayakarnika Sonal, daughter of Smt. Saroj and Shri Paras Nath Gupta. Please join us and bless the couple.",
-      "hi": "परमपिता परमेश्वर एवं बड़ों के आशीर्वाद से, श्रीमती रेणु एवं श्री राहुल अग्रवाल के सुपुत्र हृदयांश तनमय तथा श्रीमती सरोज एवं श्री पारस नाथ गुप्ता की सुपुत्री हृदयकर्णिका सोनल के शुभ विवाह में आप सपरिवार सादर आमंत्रित हैं। कृपया पधारकर नवयुगल को अपना शुभाशीर्वाद प्रदान करें।"
+      "en": "With the blessings of the Almighty and our elders, we invite you and your family to the wedding of Tanmay, son of Smt. Renu and Shri Rahul Agrawal, and Sonal, daughter of Smt. Saroj and Shri Paras Nath Gupta. Please join us and bless the couple.",
+      "hi": "परमपिता परमेश्वर एवं बड़ों के आशीर्वाद से, श्रीमती रेनू एवं श्री राहुल अग्रवाल के सुपुत्र तनमय तथा श्रीमती सरोज एवं श्री पारस नाथ गुप्ता की सुपुत्री सोनल के शुभ विवाह में आप सपरिवार सादर आमंत्रित हैं। कृपया पधारकर नवयुगल को अपना शुभाशीर्वाद प्रदान करें।"
     },
     "extra": {
       "en": "Haldi: 18 January 2027. Wedding celebrations: 20 January 2027 at Shambhoo Barakh, Prayagraj, Prayagraj.",
@@ -61,7 +61,7 @@
         },
         "names": {
           "en": "Smt. Renu Agrawal & Shri Rahul Agrawal",
-          "hi": "श्रीमती रेणु अग्रवाल एवं श्री राहुल अग्रवाल"
+          "hi": "श्रीमती रेनू अग्रवाल एवं श्री राहुल अग्रवाल"
         }
       },
       {
@@ -81,7 +81,7 @@
         },
         "names": {
           "en": "Renu & Rahul Agrawal",
-          "hi": "रेणु एवं राहुल अग्रवाल"
+          "hi": "रेनू एवं राहुल अग्रवाल"
         }
       },
       {
@@ -112,7 +112,7 @@
         "hi": "रजत निवास, मीरापुर, प्रयागराज"
       },
       "address": "Rajat Niwas, Mirapur, Prayagraj, Uttar Pradesh, India",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rajat%20Niwas%2C%20Mirapur%2C%20Prayagraj%2C%20Uttar%20Pradesh%2C%20India",
+      "mapUrl": "https://maps.app.goo.gl/BsQ1JxVyxKK2TmuDA",
       "description": {
         "en": "Join us for the auspicious Haldi ceremony.",
         "hi": "हल्दी की शुभ रस्म।"
@@ -140,8 +140,8 @@
         "en": "Shambhoo Barakh, Prayagraj, Prayagraj",
         "hi": "शंभू बरख, प्रयागराज"
       },
-      "address": "Shambhoo Barakh, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shubham%20Banquet%2C%20New%20Jhunsi%2C%20near%20High%20Court%2C%20Prayagraj%2C%20Uttar%20Pradesh%2C%20India",
+      "address": "Shambhoo Barrack, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
+      "mapUrl": "https://maps.app.goo.gl/GG7MiAuQW79nPwY78",
       "description": {
         "en": "Ghudchadhi and the wedding procession begin at 11:00 AM, followed by lunch at 1:00 PM.",
         "hi": "प्रातः 11:00 बजे घुड़चढ़ी एवं बारात। दोपहर 1:00 बजे भोजन।"
@@ -170,7 +170,7 @@
         "hi": "शंभू बरख, प्रयागराज"
       },
       "address": "Shambhoo Barakh, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shubham%20Banquet%2C%20New%20Jhunsi%2C%20near%20High%20Court%2C%20Prayagraj%2C%20Uttar%20Pradesh%2C%20India",
+      "mapUrl": "https://maps.app.goo.gl/GG7MiAuQW79nPwY78",
       "description": {
         "en": "Jaymala and the sacred wedding pheras at 3:00 PM.",
         "hi": "अपराह्न 3:00 बजे जयमाला एवं फेरे।"
@@ -199,7 +199,7 @@
         "hi": "शंभू बरख, प्रयागराज"
       },
       "address": "Shambhoo Barakh, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shubham%20Banquet%2C%20New%20Jhunsi%2C%20near%20High%20Court%2C%20Prayagraj%2C%20Uttar%20Pradesh%2C%20India",
+      "mapUrl": "https://maps.app.goo.gl/GG7MiAuQW79nPwY78",
       "description": {
         "en": "Wedding celebrations begin at 7:00 PM.",
         "hi": "शुभ विवाह समारोह सायं 7:00 बजे से।"
@@ -248,7 +248,7 @@
       {
         "name": {
           "en": "Renu Agrawal (Groom's mother)",
-          "hi": "रेणु अग्रवाल (वर की माता)"
+          "hi": "रेनू अग्रवाल (वर की माता)"
         },
         "phone": "+919696716475"
       }

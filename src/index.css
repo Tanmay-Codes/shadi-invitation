@@ -61,21 +61,25 @@ html[lang="hi"] .font-display { letter-spacing: 0; line-height: 1.4; }
 .doodle-petal { animation: petal-drift 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .petal-two { animation-delay: -3.4s; }
 .doodle-sparkle { animation: sparkle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.event-quote { border-block: 1px solid rgb(122 18 55 / .22); padding: .55rem .35rem; color: #7a1237; }
-.deck { perspective: 1400px; touch-action: pan-y; }
+.event-quote {
+  border-block: 1px solid rgb(122 18 55 / .22);
+  padding: .4rem .25rem;
+  color: #7a1237;
+}
+.deck { perspective: 1400px; touch-action: pan-y; width: 100%; }
 .deck-card {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  padding: 1.15rem 1.05rem 3rem;
+  padding: .8rem .7rem 1rem;
   box-sizing: border-box;
-  border-radius: 1.35rem;
+  border-radius: 1.15rem;
   transform-origin: 50% 92%;
   will-change: transform;
   box-shadow:
     inset 0 0 0 2px #c9a227,
-    inset 0 0 0 8px #7a1237,
-    inset 0 0 0 9px #e8c56a,
+    inset 0 0 0 7px #7a1237,
+    inset 0 0 0 8px #e8c56a,
     0 18px 36px -16px rgb(0 0 0 / .5);
 }
 .wedding-paper {
@@ -89,10 +93,34 @@ html[lang="hi"] .font-display { letter-spacing: 0; line-height: 1.4; }
 .wedding-paper::before {
   content: '';
   position: absolute;
-  inset: 12px;
+  inset: 8px;
   border: 1px solid rgb(201 162 39 / .55);
   border-radius: 8px;
   pointer-events: none;
+}
+@media (min-width: 640px) {
+  .event-quote { padding: .55rem .35rem; }
+  .deck-card {
+    padding: 1.15rem 1.05rem 1.5rem;
+    border-radius: 1.35rem;
+    box-shadow:
+      inset 0 0 0 2px #c9a227,
+      inset 0 0 0 8px #7a1237,
+      inset 0 0 0 9px #e8c56a,
+      0 18px 36px -16px rgb(0 0 0 / .5);
+  }
+  .wedding-paper::before { inset: 12px; }
+}
+/* Keep illustration present but short so type stays large without card scroll */
+@media (max-height: 740px) {
+  .event-card-scene .event-scene,
+  .event-card-scene .wedding-doodle {
+    height: 42px !important;
+    max-width: 190px !important;
+  }
+}
+@media (max-height: 620px) {
+  .event-card-scene { display: none; }
 }
 .phere-back { opacity: 0; animation: phere-back 15s ease-in-out infinite; transform-box: view-box; }
 .phere-front { opacity: 0; animation: phere-front 15s ease-in-out infinite; transform-box: view-box; }

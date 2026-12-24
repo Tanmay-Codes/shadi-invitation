@@ -1,6 +1,6 @@
 export default function Varmala() {
   return (
-    <svg className="event-scene varmala-scene mx-auto h-[72px] w-full max-w-[270px]" viewBox="0 0 280 130" aria-hidden="true" focusable="false">
+    <svg className="event-scene varmala-scene mx-auto h-[48px] w-full max-w-[200px] sm:h-[72px] sm:max-w-[270px]" viewBox="0 0 280 130" aria-hidden="true" focusable="false">
       <path d="M26 116h228" stroke="#fbbf24" strokeWidth="2" opacity=".65" />
       <path d="M48 116V72q92-69 184 0v44" fill="none" stroke="#fbbf24" strokeWidth="2" opacity=".7" />
       <g className="varmala-bride">

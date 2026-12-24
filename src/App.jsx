@@ -104,11 +104,11 @@ export default function App() {
             </div>
           </div>
           {musicError && <p className="sr-only" role="status">{musicError}</p>}
-          <div className="fixed bottom-4 left-0 right-0 z-[45] flex justify-center">
+          {/* <div className="fixed bottom-4 left-0 right-0 z-[45] flex justify-center">
             <Button size="lg" onClick={() => document.getElementById('rsvp')?.scrollIntoView({ behavior: 'smooth' })} className="shadow-md shadow-black/25">
               {t({ en: 'RSVP', hi: 'उपस्थिति बताएँ' })}
             </Button>
-          </div>
+          </div> */}
         </>
       )}
     </LangContext.Provider>

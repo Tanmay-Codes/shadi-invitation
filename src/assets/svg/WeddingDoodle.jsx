@@ -1,6 +1,6 @@
 export default function WeddingDoodle() {
   return (
-    <svg className="wedding-doodle mx-auto h-[64px] w-full max-w-[270px]" viewBox="0 0 280 120" aria-hidden="true" focusable="false">
+    <svg className="wedding-doodle mx-auto h-[44px] w-full max-w-[200px] sm:h-[64px] sm:max-w-[270px]" viewBox="0 0 280 120" aria-hidden="true" focusable="false">
       <path d="M37 106V66a103 103 0 0 1 206 0v40" fill="none" stroke="#fbbf24" strokeWidth="2" opacity=".8" />
       <path d="M54 106V67a86 86 0 0 1 172 0v39" fill="none" stroke="#f9a8d4" strokeWidth="1.5" opacity=".65" />
       <path d="M26 106h228M48 106V80m184 26V80" stroke="#fbbf24" strokeWidth="2" />
