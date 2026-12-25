@@ -17,12 +17,15 @@ export default function ScratchDate({ weekday, day, monthYear, time }) {
 
     const paint = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const { width, height } = wrap.getBoundingClientRect()
+      // Use the card's inner size so the canvas center matches the visible
+      // area inside the card border on every device.
+      const width = wrap.clientWidth
+      const height = wrap.clientHeight
       if (width < 8 || height < 8) return
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
-      canvas.style.width = `${width}px`
-      canvas.style.height = `${height}px`
+      canvas.style.width = '100%'
+      canvas.style.height = '100%'
       const ctx = canvas.getContext('2d')
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
@@ -45,7 +48,12 @@ export default function ScratchDate({ weekday, day, monthYear, time }) {
       ctx.font = `600 ${Math.max(15, width * 0.072)}px "Cormorant Garamond", Georgia, serif`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
-      ctx.fillText(t({ en: 'Scratch to reveal', hi: 'खुरचकर देखें' }), width / 2, height / 2)
+      ctx.fillText(
+        t({ en: 'Scratch to reveal', hi: 'खुरचकर देखें' }),
+        width / 2,
+        height / 2,
+        width * 0.88,
+      )
       setReady(true)
     }
 

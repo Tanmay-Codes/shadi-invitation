@@ -114,7 +114,7 @@ export default function Rsvp({ details }) {
           </button>
         </div>
         <img
-          className="rp-scroll__bottom"
+          className="rp-scroll__bottom mt-20"
           src={themeArt.rsvpScrollBottom}
           alt=""
           draggable={false}
