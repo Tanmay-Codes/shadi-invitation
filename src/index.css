@@ -245,22 +245,83 @@ html[lang="hi"] .rp-intro__pill { letter-spacing: 0; font-family: var(--font-dis
   padding-bottom: 2.75rem;
   width: 100%;
 }
-/* Second viewport: cluster sits in the clear sky, above the palace */
+/*
+  Second viewport — tall runway + sticky pin:
+  content holds centered in the clear sky; further scroll lifts the whole screen.
+*/
 .rp-hero__dateblock {
+  position: relative;
+  width: 100%;
+  min-height: 155svh;
+  box-sizing: border-box;
+}
+.rp-hero__dateblock-pin {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  width: 100%;
+  justify-content: center;
   box-sizing: border-box;
-  min-height: 100svh;
-  /* Leave the lower half for palace art — keep copy in the clear sky */
-  padding: 2.5svh 1.15rem 52svh;
-  gap: 1rem;
+  height: 100svh;
+  width: 100%;
+  /* Bottom reserve keeps cluster in the sky above the palace */
+  padding: 2svh 1.15rem 46svh;
+  gap: .7rem;
 }
 .rp-hero__scratch-wrap {
   width: min(16.5rem, 82%);
   flex-shrink: 0;
+}
+
+/* Falling petals over the hero sky */
+.rp-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.rp-petals > i {
+  position: absolute;
+  top: var(--y, 30%);
+  width: calc(12px * var(--s, 1));
+  height: calc(7.8px * var(--s, 1));
+  border-radius: 80% 0;
+  opacity: .85;
+  will-change: left, transform;
+  animation: rp-petal var(--dur, 16s) linear var(--delay, 0s) infinite;
+}
+.rp-petals > i.is-rose {
+  background: radial-gradient(120% 100% at 30% 30%, #f6b8c6, #d4567a 70%);
+}
+.rp-petals > i.is-marigold {
+  background: radial-gradient(120% 100% at 30% 30%, #ffd27a, #e8891d 70%);
+}
+.rp-petals > i.is-blush {
+  background: radial-gradient(120% 100% at 30% 30%, #fbe1d3, #e7a189 70%);
+}
+@keyframes rp-petal {
+  0% {
+    left: -14%;
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: .85; }
+  50% {
+    left: 48%;
+    transform: translateY(calc(6vh + var(--drift-f, .04) * 80vh)) rotate(190deg);
+  }
+  90% { opacity: .75; }
+  100% {
+    left: 112%;
+    transform: translateY(calc(12vh + var(--drift-f, .04) * 120vh)) rotate(400deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-petals > i { animation: none; opacity: 0; }
 }
 .rp-hero__item {
   opacity: 0;
@@ -586,26 +647,28 @@ html[lang="hi"] .rp-hero__cue { letter-spacing: 0; text-transform: none; }
   position: relative;
   height: 100svh;
   overflow: hidden;
-  background: #efe4d4;
-  isolation: isolate; /* keep the 3 layers in one stacking context */
+  background: transparent;
 }
+/* 1) Full-screen sky */
 .rp-events__sky {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   z-index: 0;
   pointer-events: none;
 }
-.rp-events__chrome {
+/* 2) Top plate — same full-screen fit as sky (asset has alpha) */
+.rp-events__top {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 6.5%;
-  z-index: 6; /* above plates so title stays readable */
-  text-align: center;
-  padding: 0 1rem;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 1;
   pointer-events: none;
 }
 .rp-events__heading {
@@ -613,98 +676,181 @@ html[lang="hi"] .rp-hero__cue { letter-spacing: 0; text-transform: none; }
   text-shadow: 0 1px 0 rgb(255 250 244 / .55);
 }
 .rp-events__hint {
-  margin: .35rem 0 0;
+  margin: .4rem 0 0;
   color: var(--ink-soft);
   font-size: .88rem;
 }
+/* 3) Scrollable cards — between top overlay and bottom front plate (same z as before) */
 .rp-events__window {
   position: absolute;
   left: 0;
   right: 0;
-  top: 16%;
-  height: 62%;
-  z-index: 1; /* behind landscape plates */
+  top: 18%;
+  bottom: 24%;
+  z-index: 2;
   overflow: hidden;
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
 }
 .rp-events__rail {
   will-change: transform;
-  padding-top: .2rem;
-  padding-bottom: 35vh; /* last card can clear fully behind bottom plate */
+  background: transparent;
+  padding-bottom: 28vh; /* last card clears behind bottom plate */
 }
-.rp-events__plate {
+/* Title block — in the scroll rail, starts centered in the window */
+.rp-events__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  /* Match the visible window band (~58svh) so the heading starts dead centre */
+  min-height: 58svh;
+  padding: 1rem 1.15rem 1.5rem;
+  text-align: center;
+}
+/* 4) Bottom plate — final full-screen front layer (asset has alpha) */
+.rp-events__bottom {
   position: absolute;
-  left: 0;
+  inset: 0;
   width: 100%;
-  z-index: 5; /* in front of cards — cards slide behind this landscape */
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 4;
   pointer-events: none;
-  object-fit: fill;
-}
-.rp-events__plate.is-top {
-  top: 0;
-  height: 24%;
-}
-.rp-events__plate.is-bottom {
-  bottom: 0;
-  top: auto;
-  height: 32%;
 }
 .rp-events__list {
   list-style: none;
   margin: 0;
   padding: 0 0 1.5rem;
+  background: transparent;
 }
 .rp-ev {
   display: flex;
   justify-content: center;
-  padding: .45rem 0 1.05rem;
+  padding: .55rem 0 1.15rem;
+  background: transparent;
 }
+/* One event per card — text sits on event-card.webp */
 .rp-card {
-  width: min(100% - 1.5rem, 21rem);
-  border-radius: 1.15rem;
-  overflow: hidden;
-  background: center / cover no-repeat;
-  box-shadow: 0 14px 34px -18px rgb(74 42 28 / .45);
+  width: min(100% - 2rem, 13.5rem);
+  aspect-ratio: 720 / 1050;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  overflow: visible;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  box-shadow: none;
+  filter: none;
+  outline: none;
+  border: 0;
 }
 .rp-card__body {
-  padding: 1rem .95rem 1.15rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .45rem;
+  box-sizing: border-box;
+  padding: 14% 12% 16%;
   text-align: center;
-  background: linear-gradient(180deg, rgb(255 250 244 / .86), rgb(250 246 241 / .94));
+  background: transparent;
+}
+.rp-card__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  width: 100%;
 }
 .rp-card__pic {
-  width: min(100%, 12.5rem);
-  height: auto;
-  margin: 0 auto .55rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  object-fit: contain;
+  margin: 0;
   display: block;
 }
 .rp-card__stamp {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .35rem;
   font-family: var(--font-caps);
-  font-size: .76rem;
-  letter-spacing: .1em;
   color: var(--terracotta);
   margin: 0;
 }
-html[lang="hi"] .rp-card__stamp { letter-spacing: 0; }
+.rp-card__day {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--maroon);
+}
+.rp-card__my {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: .68rem;
+  letter-spacing: .06em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+html[lang="hi"] .rp-card__my { letter-spacing: 0; text-transform: none; }
 .rp-card__name {
-  margin: .2rem 0 0;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   color: var(--maroon);
   font-weight: 600;
+  line-height: 1.15;
 }
-.rp-card__when { margin: .3rem 0 0; color: var(--ink); font-size: .95rem; }
-.rp-card__venue { margin: .3rem 0 0; color: var(--ink-soft); font-size: .9rem; }
-.rp-card__actions {
-  margin-top: .8rem;
+.rp-card__when {
+  margin: 0;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: .5rem;
+  gap: .35rem;
+  color: var(--ink);
+  font-size: .82rem;
+}
+.rp-card__dot {
+  width: .28rem;
+  height: .28rem;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.rp-card__place {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .78rem;
+  line-height: 1.35;
+}
+.rp-card__venue { display: block; }
+.rp-card__actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .35rem;
+  width: 100%;
+}
+.rp-card__actions .rp-btn {
+  min-height: 2.15rem;
+  padding: .35rem .65rem;
+  font-size: .72rem;
 }
 .rp-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .4rem;
+  gap: .35rem;
   min-height: 2.65rem;
   padding: .55rem 1rem;
   border-radius: 999px;

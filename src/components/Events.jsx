@@ -65,7 +65,7 @@ export default function Events({ details }) {
     const ctx = gsap.context(() => {
       const travel = () => Math.max(1, rail.scrollHeight - win.clientHeight)
 
-      // Pin the whole 3-layer stage; scrub ONLY the cards rail
+      // Pin the stage; scrub ONLY the cards rail (sky / top / bottom stay put)
       gsap.fromTo(
         rail,
         { y: 0 },
@@ -107,43 +107,62 @@ export default function Events({ details }) {
   return (
     <section className="rp-events" id="events">
       {/*
-        Layer 1: sky (static while pinned)
-        Layer 2: cards rail (only this translates on swipe)
-        Layer 3: top + bottom landscape plates (static, in front)
+        Layer order (back → front):
+        1) events-sky — full viewport
+        2) events-top — exactly fitted over sky
+        3) scrollable event cards (event-card.webp, one per event)
+        4) events-bottom — final front plate
       */}
       <div className="rp-events__pin" ref={pinRef}>
         <img className="rp-events__sky" src={themeArt.eventsSky} alt="" draggable={false} />
-
-        <div className="rp-events__chrome">
-          <h2 className="rp-heading rp-events__heading">
-            {t(block.heading || { en: 'Wedding Festivities', hi: 'उत्सव कार्यक्रम' })}
-          </h2>
-          <p className="rp-events__hint">
-            {t({ en: 'Swipe up for the next celebration', hi: 'अगले उत्सव के लिए ऊपर स्वाइप करें' })}
-          </p>
-        </div>
+        <img className="rp-events__top" src={themeArt.eventsTop} alt="" draggable={false} />
 
         <div className="rp-events__window" ref={winRef}>
           <div className="rp-events__rail" ref={railRef}>
+            {/* Title scrolls with cards — starts centered in the viewport */}
+            <header className="rp-events__intro">
+              <h2 className="rp-heading rp-events__heading">
+                {t(block.heading || { en: 'Wedding Festivities', hi: 'उत्सव कार्यक्रम' })}
+              </h2>
+              <p className="rp-events__hint">
+                {t({ en: 'Swipe up for the next celebration', hi: 'अगले उत्सव के लिए ऊपर स्वाइप करें' })}
+              </p>
+            </header>
+
             <ul className="rp-events__list">
               {evs.map((ev) => {
                 const art = illustrations[ev.illustration] || illustrations.wedding
                 const d = new Date(`${ev.date}T${ev.start}:00`)
-                const dateLine = d.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', {
-                  day: 'numeric',
-                  month: 'short',
-                  year: 'numeric',
-                })
+                const day = d.getDate()
+                const month = d.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'short' })
+                const year = d.getFullYear()
                 const weekday = d.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'long' })
                 return (
                   <li key={ev.id} className="rp-ev">
-                    <article className="rp-card" style={{ backgroundImage: `url(${themeArt.eventCard})` }}>
+                    <article
+                      className="rp-card"
+                      style={{ backgroundImage: `url(${themeArt.eventCard})` }}
+                    >
                       <div className="rp-card__body">
-                        <img className="rp-card__pic" src={art} alt="" draggable={false} />
-                        <p className="rp-card__stamp">{dateLine}</p>
-                        <h3 className="rp-card__name">{t(ev.title)}</h3>
-                        <p className="rp-card__when">{weekday} · {formatTime(ev.start, lang)}</p>
-                        <p className="rp-card__venue">{t(ev.venue)}</p>
+                        <div className="rp-card__head">
+                          <img className="rp-card__pic" src={art} alt="" draggable={false} />
+                          <p className="rp-card__stamp">
+                            <span className="rp-card__day">{day}</span>
+                            <span className="rp-card__my">
+                              <span>{month}</span>
+                              <span>{year}</span>
+                            </span>
+                          </p>
+                          <h3 className="rp-card__name">{t(ev.title)}</h3>
+                          <p className="rp-card__when">
+                            <span>{weekday}</span>
+                            <span className="rp-card__dot" aria-hidden="true" />
+                            <span>{formatTime(ev.start, lang)}</span>
+                          </p>
+                        </div>
+                        <p className="rp-card__place">
+                          <span className="rp-card__venue">{t(ev.venue)}</span>
+                        </p>
                         <div className="rp-card__actions">
                           <a className="rp-btn rp-btn--solid" href={googleCalendarUrl(ev, t, details.couple)} target="_blank" rel="noreferrer">
                             <CalendarPlus size={16} />
@@ -163,8 +182,7 @@ export default function Events({ details }) {
           </div>
         </div>
 
-        <img className="rp-events__plate is-top" src={themeArt.eventsTop} alt="" draggable={false} />
-        <img className="rp-events__plate is-bottom" src={themeArt.eventsBottom} alt="" draggable={false} />
+        <img className="rp-events__bottom" src={themeArt.eventsBottom} alt="" draggable={false} />
       </div>
 
       <MapModal ev={mapEv} onClose={() => setMapEv(null)} />

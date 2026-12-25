@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLang } from '@/lib/i18n'
 import { themeArt } from '@/lib/assets'
 import ScratchDate from '@/components/ScratchDate'
+import HeroPetals from '@/components/HeroPetals'
 
 function useCountdown(targetIso) {
   const [now, setNow] = useState(() => Date.now())
@@ -52,11 +53,12 @@ export default function Hero({ details, enter = false }) {
       <div className="rp-hero__layer is-back" aria-hidden="true">
         <div className="rp-hero__pin">
           <img className="rp-hero__plate" src={themeArt.heroSky} alt="" draggable={false} />
+          <HeroPetals />
         </div>
       </div>
 
       <div className="rp-hero__content">
-        {/* First viewport: deity + names only; scratch/countdown live below the fold */}
+        {/* First viewport: deity + names only */}
         <div className="rp-hero__lead">
           <div className="rp-hero__item rp-hero__deity relative" style={{ '--d': '120ms' }}>
             <span className="rp-hero__glow" aria-hidden="true" />
@@ -71,24 +73,26 @@ export default function Hero({ details, enter = false }) {
           </h1>
         </div>
 
-        {/* Second screen: keep save + scratch + countdown in the clear sky band */}
+        {/* Second screen: sticky hold — content stays centered in the sky, then whole screen lifts */}
         <div className="rp-hero__dateblock">
-          <p className="rp-hero__item rp-hero__save" style={{ '--d': '720ms' }}>{t(invitation.saveTheDate)}</p>
-          <div className="rp-hero__item rp-hero__scratch-wrap" style={{ '--d': '860ms' }}>
-            <ScratchDate weekday={weekday} day={day} monthYear={monthYear} time={time} />
-          </div>
-          <div className="rp-hero__item rp-count" style={{ '--d': '1000ms' }} role="timer" aria-live="off" aria-label={t({ en: 'Countdown', hi: 'उलटी गिनती' })}>
-            {[
-              [count.days, { en: 'Days', hi: 'दिन' }],
-              [pad(count.hours), { en: 'Hours', hi: 'घंटे' }],
-              [pad(count.mins), { en: 'Mins', hi: 'मिनट' }],
-              [pad(count.secs), { en: 'Secs', hi: 'सेकंड' }],
-            ].map(([value, label]) => (
-              <div key={label.en} className="rp-count__cell">
-                <span className="rp-count__value">{value}</span>
-                <span className="rp-count__label">{t(label)}</span>
-              </div>
-            ))}
+          <div className="rp-hero__dateblock-pin">
+            <p className="rp-hero__item rp-hero__save" style={{ '--d': '720ms' }}>{t(invitation.saveTheDate)}</p>
+            <div className="rp-hero__item rp-hero__scratch-wrap" style={{ '--d': '860ms' }}>
+              <ScratchDate weekday={weekday} day={day} monthYear={monthYear} time={time} />
+            </div>
+            <div className="rp-hero__item rp-count" style={{ '--d': '1000ms' }} role="timer" aria-live="off" aria-label={t({ en: 'Countdown', hi: 'उलटी गिनती' })}>
+              {[
+                [count.days, { en: 'Days', hi: 'दिन' }],
+                [pad(count.hours), { en: 'Hours', hi: 'घंटे' }],
+                [pad(count.mins), { en: 'Mins', hi: 'मिनट' }],
+                [pad(count.secs), { en: 'Secs', hi: 'सेकंड' }],
+              ].map(([value, label]) => (
+                <div key={label.en} className="rp-count__cell">
+                  <span className="rp-count__value">{value}</span>
+                  <span className="rp-count__label">{t(label)}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
