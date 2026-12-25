@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import photo1 from '@/assets/moments/DSC_8048.JPG'
 import photo2 from '@/assets/moments/DSC_8423.JPG'
 import photo3 from '@/assets/moments/DSC_8834.JPG'
+import photo4 from '@/assets/moments/DSC_2390.JPG'
 import photo5 from '@/assets/moments/DSC_9415.JPG'
 
 const STACK = 3
@@ -15,7 +16,7 @@ const PHOTO_OVERRIDES = {
   'photo-1': photo1,
   'photo-2': photo2,
   'photo-3': photo3,
-  'photo-4': photo3,
+  'photo-4': photo4,
   'photo-5': photo5,
 }
 
