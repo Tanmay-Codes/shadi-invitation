@@ -49,6 +49,7 @@ export default function Hero({ details, enter = false }) {
   }, [cueGone])
 
   return (
+    <>
     <DesignScrollLayout
       className={`rp-hero ${enter ? 'is-open' : ''}`}
       mode="flow"
@@ -95,9 +96,10 @@ export default function Hero({ details, enter = false }) {
         </div>
       </div>
 
-      <p className={`rp-hero__cue ${cueGone ? 'is-gone' : ''}`} aria-hidden={cueGone}>
-        {t({ en: 'Scroll down', hi: 'नीचे स्क्रॉल करें' })} ⌄
-      </p>
     </DesignScrollLayout>
+    <p className={`rp-hero__cue ${cueGone ? 'is-gone' : ''}`} aria-hidden={cueGone}>
+      {t({ en: 'Scroll down', hi: 'नीचे स्क्रॉल करें' })} ⌄
+    </p>
+    </>
   )
 }

@@ -657,7 +657,7 @@ html[lang="hi"] .rp-count__label {
   position: fixed;
   left: 50%;
   bottom: max(.85rem, env(safe-area-inset-bottom));
-  z-index: 45;
+  z-index: 100;
   width: min(100%, var(--phone-max));
   margin: 0;
   transform: translateX(-50%);
