@@ -834,8 +834,8 @@ html[lang="hi"] .rp-hero__cue { letter-spacing: 0; text-transform: none; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
   align-items: center;
-  width: 7rem;
-  gap: .35rem;
+  width: 5.5rem;
+  gap: .2rem;
   font-family: var(--font-caps);
   color: var(--terracotta);
   margin: 0;
@@ -849,6 +849,7 @@ html[lang="hi"] .rp-hero__cue { letter-spacing: 0; text-transform: none; }
 }
 .rp-card__stamp-divider {
   justify-self: center;
+  width: 1px;
   height: 1.6rem;
   background: rgb(184 134 59 / .65);
 }
@@ -943,7 +944,7 @@ html[lang="hi"] .rp-card__my { letter-spacing: 0; text-transform: none; }
   .rp-card { width: min(100% - 2rem, 15rem); }
   .rp-card__pic { width: 2.4rem; height: 2.4rem; }
   .rp-card__day { font-size: 1.7rem; }
-  .rp-card__stamp { width: 8rem; }
+  .rp-card__stamp { width: 6rem; }
   .rp-card__stamp-divider { height: 1.8rem; }
   .rp-card__my { font-size: .75rem; }
   .rp-card__name { font-size: 1.5rem; }
