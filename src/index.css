@@ -765,6 +765,23 @@ html[lang="hi"] .rp-hero__cue { letter-spacing: 0; text-transform: none; }
   color: var(--ink-soft);
   font-size: .88rem;
 }
+.rp-events__couple {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(100%, 18rem);
+  height: clamp(8rem, 24svh, 12rem);
+  margin-top: .5rem;
+}
+.rp-events__couple img {
+  display: block;
+  width: 58%;
+  height: 100%;
+  margin-inline: -15%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.rp-events__couple img:first-child { height: 120%; }
 .rp-events__intro {
   display: flex;
   flex-direction: column;

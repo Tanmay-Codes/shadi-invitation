@@ -4,6 +4,7 @@ import { useLang } from '@/lib/i18n'
 import { googleCalendarUrl, formatTime } from '@/lib/calendar'
 import { themeArt, illustrations } from '@/lib/assets'
 import { DesignScrollLayout } from '@/components/layout'
+import HeroPetals from '@/components/HeroPetals'
 
 function embedSrc(html) {
   return html?.match(/src=["']([^"']+)["']/i)?.[1] || ''
@@ -56,6 +57,7 @@ export default function Events({ details }) {
         className="rp-events"
         mode="pin"
         sky={themeArt.eventsSky}
+        skyExtra={<HeroPetals />}
         top={themeArt.eventsTop}
         bottom={themeArt.eventsBottom}
       >
@@ -66,6 +68,10 @@ export default function Events({ details }) {
           <p className="rp-events__hint">
             {t({ en: 'Swipe up for the next celebration', hi: 'अगले उत्सव के लिए ऊपर स्वाइप करें' })}
           </p>
+          <div className="rp-events__couple" aria-hidden="true">
+            <img src={themeArt.sideGroom} alt="" draggable={false} />
+            <img src={themeArt.sideBride} alt="" draggable={false} />
+          </div>
         </header>
 
         <ul className="rp-events__list">
