@@ -28,6 +28,7 @@ export default function DesignScrollLayout({
   front,
   skyExtra = null,
   mode = 'pin',
+  scrub = 0.35,
   windowClassName,
   children,
   as: Tag = 'section',
@@ -58,7 +59,7 @@ export default function DesignScrollLayout({
             end: () => `+=${travel()}`,
             pin: true,
             pinSpacing: true,
-            scrub: 0.35,
+            scrub,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             fastScrollEnd: true,
@@ -68,6 +69,11 @@ export default function DesignScrollLayout({
     }, stage)
 
     const refresh = () => ScrollTrigger.refresh()
+    // Content can change height after mount (language changes, font loading,
+    // or a resizable form field). Keep the pinned travel distance in sync.
+    const resizeObserver = new ResizeObserver(refresh)
+    resizeObserver.observe(rail)
+    resizeObserver.observe(win)
     const imgs = stage.querySelectorAll('img')
     imgs.forEach((img) => {
       if (!img.complete) img.addEventListener('load', refresh, { once: true })
@@ -80,9 +86,10 @@ export default function DesignScrollLayout({
 
     return () => {
       cancelAnimationFrame(idRaf)
+      resizeObserver.disconnect()
       ctx.revert()
     }
-  }, [mode])
+  }, [mode, scrub])
 
   const isPin = mode === 'pin'
   const isFlow = mode === 'flow'

@@ -27,6 +27,7 @@ export default function Rsvp({ details }) {
       id="rsvp"
       className="rp-rsvp"
       mode="pin"
+      scrub={true}
       sky={themeArt.rsvpSky}
       front={themeArt.rsvpFront}
       windowClassName="rp-rsvp__window"
