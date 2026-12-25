@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useLang } from '@/lib/i18n'
 import { themeArt } from '@/lib/assets'
 import { StaticScrollLayout } from '@/components/layout'
@@ -36,6 +36,17 @@ export default function Footer({ details }) {
   const f = details.footer
   const couple = details.couple
   const [lanterns, setLanterns] = useState([])
+  const [meteorRun, setMeteorRun] = useState(0)
+
+  useEffect(() => {
+    const footer = document.getElementById('thank-you')
+    if (!footer) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setMeteorRun((run) => run + 1)
+    }, { threshold: 0.15 })
+    observer.observe(footer)
+    return () => observer.disconnect()
+  }, [])
 
   const releaseLantern = useCallback(() => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
@@ -64,6 +75,7 @@ export default function Footer({ details }) {
       <div className="rp-footer__meteors" aria-hidden="true">
         <i />
         <i />
+        {meteorRun > 0 && <i key={meteorRun} className="rp-footer__meteor-drop" />}
       </div>
       <div className="rp-footer__inner">
         <h2 className="rp-footer__heading">

@@ -1330,6 +1330,14 @@ html[lang="hi"] .rp-moments__title {
   --meteor-duration: 37s;
   --meteor-delay: -23s;
 }
+.rp-footer__meteors i.rp-footer__meteor-drop {
+  top: 24%;
+  left: 72%;
+  width: 2.8rem;
+  height: 1.5px;
+  opacity: 0;
+  animation: rp-footer-meteor-drop 1.7s ease-out both;
+}
 .rp-footer__inner {
   position: absolute;
   z-index: 1;
@@ -1560,6 +1568,17 @@ html[lang="hi"] .rp-lantern__wish {
   97% {
     opacity: 0;
     transform: translate3d(-1.6rem, 1rem, 0) rotate(-35deg);
+  }
+}
+@keyframes rp-footer-meteor-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-35deg);
+  }
+  14% { opacity: .72; }
+  100% {
+    opacity: 0;
+    transform: translate3d(-4rem, 2.5rem, 0) rotate(-35deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
