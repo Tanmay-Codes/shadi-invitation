@@ -1299,8 +1299,40 @@ html[lang="hi"] .rp-moments__title {
   z-index: 3;
   overflow: hidden;
 }
+.rp-footer__meteors {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rp-footer__meteors i {
+  position: absolute;
+  top: var(--meteor-top);
+  left: var(--meteor-left);
+  width: 2rem;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 237 195 / .72));
+  box-shadow: 0 0 4px rgb(255 230 175 / .32);
+  transform: rotate(-35deg);
+  animation: rp-footer-meteor var(--meteor-duration) linear var(--meteor-delay) infinite;
+}
+.rp-footer__meteors i:first-child {
+  --meteor-top: 19%;
+  --meteor-left: 73%;
+  --meteor-duration: 31s;
+  --meteor-delay: -8s;
+}
+.rp-footer__meteors i:last-child {
+  --meteor-top: 34%;
+  --meteor-left: 27%;
+  --meteor-duration: 37s;
+  --meteor-delay: -23s;
+}
 .rp-footer__inner {
   position: absolute;
+  z-index: 1;
   left: 50%;
   top: 10%;
   transform: translateX(-50%);
@@ -1519,9 +1551,21 @@ html[lang="hi"] .rp-lantern__wish {
   from { transform: rotate(-5deg) translateX(-2px); }
   to { transform: rotate(5deg) translateX(2px); }
 }
+@keyframes rp-footer-meteor {
+  0%, 91%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-35deg);
+  }
+  93% { opacity: .55; }
+  97% {
+    opacity: 0;
+    transform: translate3d(-1.6rem, 1rem, 0) rotate(-35deg);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .rp-footer__wish { animation: none; }
   .rp-lantern, .rp-lantern__sway { animation: none; }
+  .rp-footer__meteors { display: none; }
 }
 
 /* Map modal */

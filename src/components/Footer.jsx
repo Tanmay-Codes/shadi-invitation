@@ -44,7 +44,7 @@ export default function Footer({ details }) {
       wish: pickWish(lang),
       left: 28 + Math.random() * 44,
       dx: (Math.random() * 8 - 4).toFixed(1),
-      dur: (8.2 + Math.random() * 2.4).toFixed(2),
+      dur: (22 + Math.random() * 6).toFixed(2),
       scale: (0.88 + Math.random() * 0.22).toFixed(2),
     }
     setLanterns((list) => [...list.slice(-4), next])
@@ -61,6 +61,10 @@ export default function Footer({ details }) {
       background={themeArt.footerSky}
       front={themeArt.footerFront}
     >
+      <div className="rp-footer__meteors" aria-hidden="true">
+        <i />
+        <i />
+      </div>
       <div className="rp-footer__inner">
         <h2 className="rp-footer__heading">
           {t(f.heading || { en: 'Thank You', hi: 'धन्यवाद' })}
