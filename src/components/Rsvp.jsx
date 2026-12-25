@@ -13,13 +13,22 @@ export default function Rsvp({ details }) {
   const [reply, setReply] = useState('yes')
 
   const send = () => {
-    const text = [
-      reply === 'yes' ? `🎉 ${name} — ${t(r.accept)}` : `🙏 ${name} — ${t(r.decline)}`,
+    const fatherContact = details.footer?.contacts?.find((contact) =>
+      contact.name?.en?.toLowerCase().includes("groom's father"),
+    )
+    const recipient = (fatherContact?.phone || r.whatsappNumber || '').replace(/\D/g, '')
+    const couple = details.couple
+    const heading = `${t({ en: 'Wedding RSVP', hi: 'विवाह उत्तर' })} — ${t(couple.groom)} & ${t(couple.bride)}`
+    const fields = [
+      `${t({ en: 'Name', hi: 'नाम' })}: ${name.trim()}`,
+      `${t({ en: 'Attendance', hi: 'उपस्थिति' })}: ${t(reply === 'yes' ? r.accept : r.decline)}`,
       phone && `${t({ en: 'Phone', hi: 'फ़ोन' })}: ${phone}`,
-      note,
+      note.trim() && `${t({ en: 'Message', hi: 'संदेश' })}: ${note.trim()}`,
     ].filter(Boolean).join('\n')
-    const wa = r.whatsappNumber?.replace(/\D/g, '')
-    if (wa) window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank')
+    const text = `${heading}\n\n${fields}`
+    if (recipient) {
+      window.open(`https://wa.me/${recipient}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
+    }
   }
 
   return (
