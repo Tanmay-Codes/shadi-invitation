@@ -58,7 +58,6 @@ export default function Events({ details }) {
         sky={themeArt.eventsSky}
         top={themeArt.eventsTop}
         bottom={themeArt.eventsBottom}
-        key={`events-${lang}-${evs.length}`}
       >
         <header className="rp-events__intro">
           <h2 className="rp-heading rp-events__heading">

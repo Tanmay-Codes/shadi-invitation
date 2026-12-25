@@ -28,7 +28,7 @@ export default function DesignScrollLayout({
   front,
   skyExtra = null,
   mode = 'pin',
-  scrub = 0.35,
+  scrub = true,
   windowClassName,
   children,
   as: Tag = 'section',
@@ -69,23 +69,30 @@ export default function DesignScrollLayout({
     }, stage)
 
     const refresh = () => ScrollTrigger.refresh()
+    let refreshFrame = 0
+    let active = true
+    const scheduleRefresh = () => {
+      if (!active || refreshFrame) return
+      refreshFrame = requestAnimationFrame(() => {
+        refreshFrame = 0
+        refresh()
+      })
+    }
     // Content can change height after mount (language changes, font loading,
     // or a resizable form field). Keep the pinned travel distance in sync.
-    const resizeObserver = new ResizeObserver(refresh)
+    const resizeObserver = new ResizeObserver(scheduleRefresh)
     resizeObserver.observe(rail)
     resizeObserver.observe(win)
     const imgs = stage.querySelectorAll('img')
     imgs.forEach((img) => {
-      if (!img.complete) img.addEventListener('load', refresh, { once: true })
+      if (!img.complete) img.addEventListener('load', scheduleRefresh, { once: true })
     })
-    const idRaf = requestAnimationFrame(() => {
-      refresh()
-      requestAnimationFrame(refresh)
-    })
-    document.fonts?.ready?.then(refresh)
+    scheduleRefresh()
+    document.fonts?.ready?.then(scheduleRefresh)
 
     return () => {
-      cancelAnimationFrame(idRaf)
+      active = false
+      if (refreshFrame) cancelAnimationFrame(refreshFrame)
       resizeObserver.disconnect()
       ctx.revert()
     }
