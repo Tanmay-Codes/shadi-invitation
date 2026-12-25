@@ -87,6 +87,7 @@ export default function Events({ details }) {
                       <img className="rp-card__pic" src={art} alt="" draggable={false} />
                       <p className="rp-card__stamp">
                         <span className="rp-card__day">{dayNum}</span>
+                        <span className="rp-card__stamp-divider" aria-hidden="true" />
                         <span className="rp-card__my">
                           <span>{month}</span>
                           <span>{year}</span>

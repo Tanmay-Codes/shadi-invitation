@@ -831,9 +831,10 @@ html[lang="hi"] .rp-hero__cue { letter-spacing: 0; text-transform: none; }
   display: block;
 }
 .rp-card__stamp {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  width: 7rem;
   gap: .35rem;
   font-family: var(--font-caps);
   color: var(--terracotta);
@@ -844,14 +845,21 @@ html[lang="hi"] .rp-hero__cue { letter-spacing: 0; text-transform: none; }
   font-weight: 700;
   line-height: 1;
   color: var(--maroon);
+  text-align: center;
+}
+.rp-card__stamp-divider {
+  justify-self: center;
+  height: 1.6rem;
+  background: rgb(184 134 59 / .65);
 }
 .rp-card__my {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   font-size: .68rem;
   letter-spacing: .06em;
   line-height: 1.15;
+  text-align: center;
   text-transform: uppercase;
 }
 html[lang="hi"] .rp-card__my { letter-spacing: 0; text-transform: none; }
@@ -922,6 +930,29 @@ html[lang="hi"] .rp-card__my { letter-spacing: 0; text-transform: none; }
   background: rgb(255 255 255 / .55);
   border-color: rgb(184 134 59 / .4);
   color: var(--maroon);
+}
+
+/* Give larger phones more room for readable family and event details. */
+@media (min-width: 376px) {
+  .rp-families__heading { font-size: 1.75rem; }
+  .rp-fam__name { font-size: 1.35rem; }
+  .rp-fam__parents { font-size: 1rem; }
+  .rp-fam__line { font-size: .95rem; }
+  .rp-fam__amp { font-size: 1.55rem; }
+
+  .rp-card { width: min(100% - 2rem, 15rem); }
+  .rp-card__pic { width: 2.4rem; height: 2.4rem; }
+  .rp-card__day { font-size: 1.7rem; }
+  .rp-card__stamp { width: 8rem; }
+  .rp-card__stamp-divider { height: 1.8rem; }
+  .rp-card__my { font-size: .75rem; }
+  .rp-card__name { font-size: 1.5rem; }
+  .rp-card__when { font-size: .9rem; }
+  .rp-card__place { font-size: .85rem; }
+  .rp-card__actions .rp-btn {
+    min-height: 2.35rem;
+    font-size: .8rem;
+  }
 }
 
 /*
