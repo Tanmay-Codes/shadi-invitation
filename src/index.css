@@ -31,8 +31,11 @@
   --font-script: "Great Vibes", cursive;
   --font-caps: "Cormorant Garamond", Georgia, serif;
   --phone-max: 430px;
-  /* Keep screen geometry stable while mobile browser chrome expands or hides. */
-  --screen-h: 100svh;
+  /* Keep each screen tall enough when mobile browser chrome retracts. */
+  --screen-h: 100vh;
+}
+@supports (height: 100lvh) {
+  :root { --screen-h: 100lvh; }
 }
 
 html[lang="hi"] {
