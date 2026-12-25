@@ -44,16 +44,6 @@ export default function ScratchDate({ weekday, day, monthYear, time }) {
         ctx.fill()
       }
 
-      ctx.fillStyle = 'rgba(74, 42, 28, 0.78)'
-      ctx.font = `600 ${Math.max(15, width * 0.072)}px "Cormorant Garamond", Georgia, serif`
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      ctx.fillText(
-        t({ en: 'Scratch to reveal', hi: 'खुरचकर देखें' }),
-        width / 2,
-        height / 2,
-        width * 0.88,
-      )
       setReady(true)
     }
 
@@ -149,6 +139,11 @@ export default function ScratchDate({ weekday, day, monthYear, time }) {
             <span className="rp-date__time">{time}</span>
           </span>
         </div>
+        {!done && (
+          <span className="rp-scratch__hint">
+            {t({ en: 'Scratch to reveal', hi: 'खुरचकर देखें' })}
+          </span>
+        )}
         {!done && <canvas className="rp-scratch__foil" ref={canvasRef} aria-hidden="true" />}
       </div>
     </div>
