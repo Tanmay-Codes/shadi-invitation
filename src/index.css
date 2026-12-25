@@ -31,11 +31,8 @@
   --font-script: "Great Vibes", cursive;
   --font-caps: "Cormorant Garamond", Georgia, serif;
   --phone-max: 430px;
-  /* One screen = full visible height across mobile browser chrome sizes */
+  /* Keep screen geometry stable while mobile browser chrome expands or hides. */
   --screen-h: 100svh;
-}
-@supports (height: 100dvh) {
-  :root { --screen-h: 100dvh; }
 }
 
 html[lang="hi"] {
