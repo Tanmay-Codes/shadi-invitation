@@ -155,7 +155,6 @@ html[lang="hi"] .font-caps { letter-spacing: 0; text-transform: none; }
 .dsl--pin .dsl__rail {
   will-change: transform;
   background: transparent;
-  padding-bottom: 28vh;
 }
 
 /* Flow mode: sticky sky/front, content provides document height */
@@ -1141,7 +1140,6 @@ html[lang="hi"] .rp-moments__title {
   object-fit: fill;
 }
 .rp-rsvp .dsl__rail {
-  padding-bottom: 22vh;
   display: flex;
   flex-direction: column;
   align-items: center;
