@@ -3,6 +3,7 @@ import { useLang } from '@/lib/i18n'
 import { themeArt } from '@/lib/assets'
 import ScratchDate from '@/components/ScratchDate'
 import HeroPetals from '@/components/HeroPetals'
+import { DesignScrollLayout } from '@/components/layout'
 
 function useCountdown(targetIso) {
   const [now, setNow] = useState(() => Date.now())
@@ -48,64 +49,55 @@ export default function Hero({ details, enter = false }) {
   }, [cueGone])
 
   return (
-    <section className={`rp-hero is-held ${enter ? 'is-open' : ''}`} aria-label={t({ en: 'Invitation', hi: 'निमंत्रण' })}>
-      {/* back (sky) → content → front (arch/pillars) */}
-      <div className="rp-hero__layer is-back" aria-hidden="true">
-        <div className="rp-hero__pin">
-          <img className="rp-hero__plate" src={themeArt.heroSky} alt="" draggable={false} />
-          <HeroPetals />
+    <DesignScrollLayout
+      className={`rp-hero ${enter ? 'is-open' : ''}`}
+      mode="flow"
+      sky={themeArt.heroSky}
+      front={themeArt.heroFront}
+      skyExtra={<HeroPetals />}
+      aria-label={t({ en: 'Invitation', hi: 'निमंत्रण' })}
+    >
+      {/* Screen 1 — names only; exactly one viewport tall */}
+      <div className="dsl__screen rp-hero__lead">
+        <div className="rp-hero__item rp-hero__deity relative" style={{ '--d': '120ms' }}>
+          <span className="rp-hero__glow" aria-hidden="true" />
+          <img className="rp-ganesh" src={themeArt.ganesh} alt={t({ en: 'Shri Ganesh', hi: 'श्री गणेश' })} />
         </div>
+        <p className="rp-hero__item rp-hero__blessing" style={{ '--d': '270ms' }}>{t(blessing.line1)}</p>
+        <p className="rp-hero__item rp-hero__intro" style={{ '--d': '420ms' }}>{t(invitation.heading)}</p>
+        <h1 className="rp-hero__item rp-hero__names" style={{ '--d': '570ms' }}>
+          <span className="rp-hero__name block">{t(couple.groom)}</span>
+          <span className="rp-hero__amp block">{t(couple.weds)}</span>
+          <span className="rp-hero__name block">{t(couple.bride)}</span>
+        </h1>
       </div>
 
-      <div className="rp-hero__content">
-        {/* First viewport: deity + names only */}
-        <div className="rp-hero__lead">
-          <div className="rp-hero__item rp-hero__deity relative" style={{ '--d': '120ms' }}>
-            <span className="rp-hero__glow" aria-hidden="true" />
-            <img className="rp-ganesh" src={themeArt.ganesh} alt={t({ en: 'Shri Ganesh', hi: 'श्री गणेश' })} />
+      {/* Screen 2 — sticky hold in the clear sky, then whole screen lifts */}
+      <div className="dsl__screen dsl__screen--hold rp-hero__dateblock">
+        <div className="dsl__screen-pin">
+          <p className="rp-hero__item rp-hero__save" style={{ '--d': '720ms' }}>{t(invitation.saveTheDate)}</p>
+          <div className="rp-hero__item rp-hero__scratch-wrap" style={{ '--d': '860ms' }}>
+            <ScratchDate weekday={weekday} day={day} monthYear={monthYear} time={time} />
           </div>
-          <p className="rp-hero__item rp-hero__blessing" style={{ '--d': '270ms' }}>{t(blessing.line1)}</p>
-          <p className="rp-hero__item rp-hero__intro" style={{ '--d': '420ms' }}>{t(invitation.heading)}</p>
-          <h1 className="rp-hero__item rp-hero__names" style={{ '--d': '570ms' }}>
-            <span className="rp-hero__name block">{t(couple.groom)}</span>
-            <span className="rp-hero__amp block">{t(couple.weds)}</span>
-            <span className="rp-hero__name block">{t(couple.bride)}</span>
-          </h1>
-        </div>
-
-        {/* Second screen: sticky hold — content stays centered in the sky, then whole screen lifts */}
-        <div className="rp-hero__dateblock">
-          <div className="rp-hero__dateblock-pin">
-            <p className="rp-hero__item rp-hero__save" style={{ '--d': '720ms' }}>{t(invitation.saveTheDate)}</p>
-            <div className="rp-hero__item rp-hero__scratch-wrap" style={{ '--d': '860ms' }}>
-              <ScratchDate weekday={weekday} day={day} monthYear={monthYear} time={time} />
-            </div>
-            <div className="rp-hero__item rp-count" style={{ '--d': '1000ms' }} role="timer" aria-live="off" aria-label={t({ en: 'Countdown', hi: 'उलटी गिनती' })}>
-              {[
-                [count.days, { en: 'Days', hi: 'दिन' }],
-                [pad(count.hours), { en: 'Hours', hi: 'घंटे' }],
-                [pad(count.mins), { en: 'Mins', hi: 'मिनट' }],
-                [pad(count.secs), { en: 'Secs', hi: 'सेकंड' }],
-              ].map(([value, label]) => (
-                <div key={label.en} className="rp-count__cell">
-                  <span className="rp-count__value">{value}</span>
-                  <span className="rp-count__label">{t(label)}</span>
-                </div>
-              ))}
-            </div>
+          <div className="rp-hero__item rp-count" style={{ '--d': '1000ms' }} role="timer" aria-live="off" aria-label={t({ en: 'Countdown', hi: 'उलटी गिनती' })}>
+            {[
+              [count.days, { en: 'Days', hi: 'दिन' }],
+              [pad(count.hours), { en: 'Hours', hi: 'घंटे' }],
+              [pad(count.mins), { en: 'Mins', hi: 'मिनट' }],
+              [pad(count.secs), { en: 'Secs', hi: 'सेकंड' }],
+            ].map(([value, label]) => (
+              <div key={label.en} className="rp-count__cell">
+                <span className="rp-count__value">{value}</span>
+                <span className="rp-count__label">{t(label)}</span>
+              </div>
+            ))}
           </div>
-        </div>
-      </div>
-
-      <div className="rp-hero__layer is-front" aria-hidden="true">
-        <div className="rp-hero__pin">
-          <img className="rp-hero__plate" src={themeArt.heroFront} alt="" draggable={false} />
         </div>
       </div>
 
       <p className={`rp-hero__cue ${cueGone ? 'is-gone' : ''}`} aria-hidden={cueGone}>
         {t({ en: 'Scroll down', hi: 'नीचे स्क्रॉल करें' })} ⌄
       </p>
-    </section>
+    </DesignScrollLayout>
   )
 }

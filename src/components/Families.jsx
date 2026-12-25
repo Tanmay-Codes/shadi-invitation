@@ -1,12 +1,16 @@
 import { useLang } from '@/lib/i18n'
 import { themeArt } from '@/lib/assets'
+import { StaticScrollLayout } from '@/components/layout'
 
 export default function Families({ details }) {
   const { t } = useLang()
   const fam = details.families
   return (
-    <section className="rp-section rp-families" id="families">
-      <img className="rp-art" src={themeArt.familiesBg} alt="" draggable={false} />
+    <StaticScrollLayout
+      id="families"
+      className="rp-families"
+      background={themeArt.familiesBg}
+    >
       <div className="rp-families__inner">
         <h2 className="rp-heading rp-families__heading">{t(fam.heading)}</h2>
         <div className="rp-fam">
@@ -21,6 +25,6 @@ export default function Families({ details }) {
           <p className="rp-fam__line">{t(fam.bride.line)}</p>
         </div>
       </div>
-    </section>
+    </StaticScrollLayout>
   )
 }

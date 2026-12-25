@@ -31,6 +31,11 @@
   --font-script: "Great Vibes", cursive;
   --font-caps: "Cormorant Garamond", Georgia, serif;
   --phone-max: 430px;
+  /* One screen = full visible height across mobile browser chrome sizes */
+  --screen-h: 100svh;
+}
+@supports (height: 100dvh) {
+  :root { --screen-h: 100dvh; }
 }
 
 html[lang="hi"] {
@@ -51,7 +56,7 @@ body {
   font-family: var(--font-body);
   background: #0f0b12;
   color: var(--ink);
-  min-height: 100svh;
+  min-height: var(--screen-h);
   font-size: 16px;
   line-height: 1.55;
   overflow-y: scroll;
@@ -65,7 +70,7 @@ html[lang="hi"] .font-caps { letter-spacing: 0; text-transform: none; }
 
 /* Phone portrait shell — desktop still shows a centered phone column */
 .rp-shell {
-  min-height: 100svh;
+  min-height: var(--screen-h);
   display: flex;
   justify-content: center;
   background:
@@ -76,7 +81,7 @@ html[lang="hi"] .font-caps { letter-spacing: 0; text-transform: none; }
   position: relative;
   width: 100%;
   max-width: var(--phone-max);
-  min-height: 100svh;
+  min-height: var(--screen-h);
   background: var(--canvas);
   color: var(--ink);
   box-shadow: 0 0 0 1px rgb(255 255 255 / .04), 0 24px 80px rgb(0 0 0 / .45);
@@ -90,6 +95,180 @@ html[lang="hi"] .font-caps { letter-spacing: 0; text-transform: none; }
 .rp-stage.is-live {
   visibility: visible;
 }
+
+/* ─── App / Design / Static layouts ─────────────────────────────────────── */
+.app-layout {
+  width: 100%;
+  min-height: var(--screen-h);
+  display: flex;
+  flex-direction: column;
+}
+
+/* DesignScrollLayout — layered sky / top / content / bottom (or front) */
+.dsl {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+}
+.dsl__stage {
+  position: relative;
+  width: 100%;
+}
+/* Pin mode: exactly one viewport; GSAP pins this stage */
+.dsl--pin {
+  min-height: var(--screen-h);
+}
+.dsl--pin .dsl__stage {
+  height: var(--screen-h);
+  overflow: hidden;
+  background: transparent;
+}
+.dsl--pin .dsl__sky,
+.dsl--pin .dsl__top,
+.dsl--pin .dsl__bottom,
+.dsl--pin .dsl__front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+}
+.dsl--pin .dsl__sky { z-index: 0; }
+.dsl--pin .dsl__top { z-index: 1; }
+.dsl--pin .dsl__window--pin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18%;
+  bottom: 24%;
+  z-index: 2;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+.dsl--pin .dsl__bottom { z-index: 4; }
+.dsl--pin .dsl__front { z-index: 4; }
+.dsl--pin .dsl__rail {
+  will-change: transform;
+  background: transparent;
+  padding-bottom: 28vh;
+}
+
+/* Flow mode: sticky sky/front, content provides document height */
+.dsl--flow .dsl__stage {
+  min-height: var(--screen-h);
+}
+.dsl--flow .dsl__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dsl--flow .dsl__layer--sky { z-index: 0; }
+.dsl--flow .dsl__layer--top { z-index: 0; }
+.dsl--flow .dsl__layer--front { z-index: 2; }
+.dsl--flow .dsl__layer--bottom { z-index: 2; }
+.dsl--flow .dsl__pin {
+  position: sticky;
+  top: 0;
+  height: var(--screen-h);
+  overflow: hidden;
+}
+.dsl--flow .dsl__plate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.dsl--flow .dsl__window--flow {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+.dsl--flow .dsl__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Full-viewport screen units inside a flow rail — exact height, no peek */
+.dsl__screen {
+  width: 100%;
+  height: var(--screen-h);
+  min-height: var(--screen-h);
+  max-height: var(--screen-h);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+.dsl__screen--hold {
+  /* sticky hold runway — taller than one screen so content can pin then lift */
+  height: auto;
+  min-height: calc(var(--screen-h) * 1.55);
+  max-height: none;
+  overflow: visible;
+  position: relative;
+  justify-content: flex-start;
+}
+.dsl__screen-pin {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--screen-h);
+  width: 100%;
+  padding: 2svh 1.15rem 46svh;
+  gap: .7rem;
+}
+
+/* StaticScrollLayout — one full viewport, no inner scroller */
+.ssl {
+  position: relative;
+  width: 100%;
+  min-height: var(--screen-h);
+  height: var(--screen-h);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ssl__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 0;
+}
+.ssl__front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 2;
+}
+.ssl__content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 /* Invite sits under the door; fades + settles from a slight zoom as the door zooms.
    transform must return to `none` after enter — any transform breaks position:sticky. */
 .rajasthan-palace {
@@ -196,79 +375,16 @@ html[lang="hi"] .font-caps { letter-spacing: 0; text-transform: none; }
 }
 html[lang="hi"] .rp-intro__pill { letter-spacing: 0; font-family: var(--font-display); }
 
-/* Hero — sticky landscape; lead fills first view; scratch/countdown scroll up next */
-.rp-hero.is-held {
-  position: relative;
-  padding: 0;
-  overflow: visible;
-}
-.rp-hero__layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-/* sky under content; front arch/pillars over content */
-.rp-hero__layer.is-back { z-index: 0; }
-.rp-hero__layer.is-front { z-index: 2; }
-.rp-hero__pin {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-}
-.rp-hero__plate {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
-}
-.rp-hero__content {
-  position: relative;
-  z-index: 1;
+/* Hero — content styles (layers come from DesignScrollLayout) */
+.rp-hero .dsl__rail {
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 7.45rem 1.15rem 0;
+  padding: 0;
 }
 .rp-hero__lead {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: flex-start;
   gap: .95rem;
+  padding: 7.45rem 1.15rem 2.75rem;
   box-sizing: border-box;
-  /* Fills first viewport so save/scratch start at the fold */
-  min-height: calc(100svh - 7.45rem);
-  padding-bottom: 2.75rem;
-  width: 100%;
-}
-/*
-  Second viewport — tall runway + sticky pin:
-  content holds centered in the clear sky; further scroll lifts the whole screen.
-*/
-.rp-hero__dateblock {
-  position: relative;
-  width: 100%;
-  min-height: 155svh;
-  box-sizing: border-box;
-}
-.rp-hero__dateblock-pin {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  height: 100svh;
-  width: 100%;
-  /* Bottom reserve keeps cluster in the sky above the palace */
-  padding: 2svh 1.15rem 46svh;
-  gap: .7rem;
 }
 .rp-hero__scratch-wrap {
   width: min(16.5rem, 82%);
@@ -561,40 +677,26 @@ html[lang="hi"] .rp-hero__cue { letter-spacing: 0; text-transform: none; }
 }
 .rp-section__inner { position: relative; z-index: 1; }
 
-/* Families — single full viewport; copy compressed into the clear mid band */
-.rp-families {
-  position: relative;
-  overflow: hidden;
-  min-height: 100svh;
-  height: 100svh;
-}
-.rp-families .rp-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  pointer-events: none;
-  z-index: 0;
-}
+/* Families — content band inside StaticScrollLayout
+   Absolute top/height (% of screen height). margin-% resolves against width,
+   so it drifts across aspect ratios and overlaps the illustration. */
 .rp-families__inner {
-  position: relative;
-  z-index: 1;
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* Clear cream band between lake art and kalash/lotus */
+  top: 48%;
+  bottom: 16%;
+  height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  /* Clear parchment band — above lotus/kalash, below landscape */
-  height: 30svh;
-  margin-top: 47svh;
-  margin-bottom: 23svh;
   padding: 0 1.15rem;
-  gap: .22rem;
+  gap: .12rem;
   text-align: center;
-  max-width: 100%;
   overflow: hidden;
-  justify-content: center;
 }
 .rp-families__heading {
   margin: 0 0 .12rem;
@@ -638,39 +740,7 @@ html[lang="hi"] .rp-hero__cue { letter-spacing: 0; text-transform: none; }
   Festivities — 3 fixed layers while page scrolls:
   1) sky (back)  2) cards rail (moves)  3) landscape plates (front, static)
 */
-.rp-events {
-  position: relative;
-  padding: 0;
-  overflow: visible; /* sticky/pin must not be clipped by overflow:hidden ancestors */
-}
-.rp-events__pin {
-  position: relative;
-  height: 100svh;
-  overflow: hidden;
-  background: transparent;
-}
-/* 1) Full-screen sky */
-.rp-events__sky {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  z-index: 0;
-  pointer-events: none;
-}
-/* 2) Top plate — same full-screen fit as sky (asset has alpha) */
-.rp-events__top {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  z-index: 1;
-  pointer-events: none;
-}
+/* Events — content styles (layers come from DesignScrollLayout pin mode) */
 .rp-events__heading {
   margin: 0;
   text-shadow: 0 1px 0 rgb(255 250 244 / .55);
@@ -680,47 +750,15 @@ html[lang="hi"] .rp-hero__cue { letter-spacing: 0; text-transform: none; }
   color: var(--ink-soft);
   font-size: .88rem;
 }
-/* 3) Scrollable cards — between top overlay and bottom front plate (same z as before) */
-.rp-events__window {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 18%;
-  bottom: 24%;
-  z-index: 2;
-  overflow: hidden;
-  background: transparent;
-  border: 0;
-  outline: none;
-  box-shadow: none;
-}
-.rp-events__rail {
-  will-change: transform;
-  background: transparent;
-  padding-bottom: 28vh; /* last card clears behind bottom plate */
-}
-/* Title block — in the scroll rail, starts centered in the window */
 .rp-events__intro {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  /* Match the visible window band (~58svh) so the heading starts dead centre */
   min-height: 58svh;
   padding: 1rem 1.15rem 1.5rem;
   text-align: center;
-}
-/* 4) Bottom plate — final full-screen front layer (asset has alpha) */
-.rp-events__bottom {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  z-index: 4;
-  pointer-events: none;
 }
 .rp-events__list {
   list-style: none;
@@ -871,39 +909,234 @@ html[lang="hi"] .rp-card__my { letter-spacing: 0; text-transform: none; }
   color: var(--maroon);
 }
 
-/* Moments */
-.rp-moments__frame {
-  margin: 1.25rem auto 0;
-  max-width: 22rem;
-  aspect-ratio: 3 / 4;
-  border-radius: 1.1rem;
-  overflow: hidden;
-  border: 2px solid rgb(184 134 59 / .35);
-  background: var(--blush);
-  box-shadow: 0 16px 40px -20px rgb(74 42 28 / .4);
+/*
+  Moments — all anchors are % of the StaticScrollLayout stage.
+  gallery-bg uses object-fit: fill, so art landmarks stay at fixed %
+  across iPhone SE → 16 / Android; rem/px offsets would drift.
+  SE-tuned: head ~13.4%, deck 16.5%, arrows 37% (circle centers).
+*/
+.rp-moments__stage {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
 }
-.rp-moments__img { width: 100%; height: 100%; object-fit: cover; }
-.rp-moments__nav {
-  margin-top: .9rem;
+/* Title plaque — carved top frame */
+.rp-moments__head {
+  position: absolute;
+  left: 50%;
+  top: 13.4%; /* matches SE-tuned 5.6rem ≈ 13.4% of 667px */
+  transform: translateX(-50%);
+  width: 68%;
+  max-width: 17rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+}
+.rp-moments__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+  font-weight: 600;
+  color: var(--maroon);
+  line-height: 1.05;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+html[lang="hi"] .rp-moments__title {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: clamp(1.2rem, 4.8vw, 1.65rem);
+}
+.rp-moments__sub {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(.72rem, 2.8vw, .86rem);
+  line-height: 1.2;
+}
+/* Polaroid deck — centered on same Y as arrow medallions (37%) */
+.rp-moments__deck {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52%;
+  aspect-ratio: 3 / 3.6;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+.rp-moments__polaroid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 8% 7.5% 17%;
+  background: linear-gradient(180deg, #fffdf8 0%, #f4ebe0 100%);
+  border: 1px solid rgb(210 190 160 / .85);
+  box-shadow:
+    0 10px 22px rgb(60 35 20 / .28),
+    0 1px 0 rgb(255 255 255 / .8) inset;
+  transform-origin: 50% 12%;
+  transition:
+    transform .42s cubic-bezier(0.22, 0.7, 0.2, 1),
+    opacity .42s ease,
+    box-shadow .42s ease,
+    z-index 0s linear .2s;
+  will-change: transform;
+}
+.rp-moments__polaroid.is-depth-0 {
+  z-index: 3;
+  transform: rotate(0deg) translate(0, 0) scale(1);
+}
+.rp-moments__polaroid.is-depth-1 {
+  z-index: 2;
+  transform: rotate(-7deg) translate(-4%, 3%) scale(.97);
+  box-shadow: 0 8px 16px rgb(60 35 20 / .2);
+}
+.rp-moments__polaroid.is-depth-2 {
+  z-index: 1;
+  transform: rotate(6deg) translate(5%, 5%) scale(.94);
+  box-shadow: 0 6px 12px rgb(60 35 20 / .16);
+}
+.rp-moments__deck.is-next .rp-moments__polaroid.is-depth-1 {
+  z-index: 3;
+  transform: rotate(0deg) translate(0, 0) scale(1);
+  box-shadow:
+    0 10px 22px rgb(60 35 20 / .28),
+    0 1px 0 rgb(255 255 255 / .8) inset;
+  transition-delay: .04s;
+}
+.rp-moments__deck.is-next .rp-moments__polaroid.is-depth-2 {
+  z-index: 2;
+  transform: rotate(-7deg) translate(-4%, 3%) scale(.97);
+}
+.rp-moments__polaroid.is-exit-back {
+  z-index: 0;
+  transform: rotate(12deg) translate(10%, 10%) scale(.9);
+  opacity: .4;
+}
+.rp-moments__polaroid.is-exit-front {
+  z-index: 4;
+  transform: rotate(-12deg) translate(-12%, -3%) scale(1.03);
+  opacity: .3;
+}
+.rp-moments__pin {
+  position: absolute;
+  top: 2.2%;
+  left: 50%;
+  width: 4.8%;
+  aspect-ratio: 1;
+  margin-left: -2.4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #f0d78a, #c9a227 55%, #8a6a12 100%);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / .35),
+    0 0 0 1px rgb(120 90 20 / .35);
+  z-index: 2;
+}
+.rp-moments__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #e8dccf;
+  pointer-events: none;
+}
+/* Arrows — centers of carved circular medallions */
+.rp-moments__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 7.2%;
+  aspect-ratio: 1;
+  max-width: 2.6rem;
+  min-width: 2.1rem;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #6b3a22;
+  background:
+    radial-gradient(circle at 35% 28%, #fff8ea, #e8d4a8 48%, #c9a86a 100%);
+  box-shadow:
+    0 3px 8px rgb(60 35 20 / .28),
+    inset 0 1px 0 rgb(255 255 255 / .75),
+    inset 0 -2px 3px rgb(140 100 40 / .28);
+  transition: transform .15s ease;
+}
+.rp-moments__arrow svg {
+  width: 55%;
+  height: 55%;
+}
+.rp-moments__arrow:active { transform: translateY(-50%) scale(.94); }
+.rp-moments__arrow.is-prev,
+.rp-moments__arrow.is-next {
+  transform: translateY(-50%);
+}
+.rp-moments__arrow.is-prev { left: 5.2%; }
+.rp-moments__arrow.is-next { right: 5.2%; }
+/* Dots sit just under the polaroid arch, above the urli */
+.rp-moments__dots {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .55rem;
+  gap: .38rem;
+  z-index: 4;
 }
 .rp-moments__dot {
-  width: .55rem; height: .55rem; border-radius: 999px;
-  background: rgb(184 134 59 / .35);
+  width: .42rem;
+  height: .42rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(120 80 50 / .3);
   transition: width .2s ease, background .2s ease;
 }
-.rp-moments__dot.is-on { width: 1.4rem; background: var(--gold); }
+.rp-moments__dot.is-on {
+  width: 1.05rem;
+  background: var(--maroon);
+}
 
-/* RSVP scroll */
-.rp-rsvp { padding-top: 1rem; padding-bottom: 2rem; }
+/* RSVP — pin stage; front arch stays put; continuous scroll rail moves behind */
+.rp-rsvp .rp-rsvp__window {
+  /* clear opening inside the jharokha (below marigold, above sill) */
+  top: 11%;
+  bottom: 16%;
+  z-index: 3;
+}
+.rp-rsvp .dsl__front {
+  z-index: 4;
+  object-fit: fill;
+  object-position: center center;
+}
+.rp-rsvp .dsl__sky {
+  object-fit: fill;
+}
+.rp-rsvp .dsl__rail {
+  padding-bottom: 22vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* One continuous scroll: top rod → paper → bottom rod */
 .rp-scroll {
   position: relative;
-  margin: 1rem auto 0;
-  max-width: 22.5rem;
-  padding: 0 .35rem 1rem;
+  width: min(88%, 21rem);
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
 }
 .rp-scroll__top,
 .rp-scroll__bottom {
@@ -912,15 +1145,54 @@ html[lang="hi"] .rp-card__my { letter-spacing: 0; text-transform: none; }
   height: auto;
   position: relative;
   z-index: 2;
+  pointer-events: none;
+  user-select: none;
 }
 .rp-scroll__paper {
-  margin: -1.5rem .7rem;
-  padding: 2rem 1.1rem 2.2rem;
-  background: #fffaf3 center / cover;
-  border-left: 1px solid rgb(184 134 59 / .2);
-  border-right: 1px solid rgb(184 134 59 / .2);
   position: relative;
   z-index: 1;
+  /*
+    Top asset aspect ≈ 0.73w tall; wood cylinder sits in the upper ~32%.
+    margin-% is width-based → -56% ≈ start paper under the rod (tassels overlay).
+  */
+  margin: -46% 5% -28%;
+  padding: 2.6rem 1rem 2rem;
+  box-sizing: border-box;
+  background-color: #f7f0de;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  border: 0;
+  border-left: 1px solid rgb(184 134 59 / .16);
+  border-right: 1px solid rgb(184 134 59 / .16);
+}
+.rp-rsvp__heading { margin: 0; }
+.rp-rsvp__sub { margin: .45rem 0 0; }
+.rp-rsvp__label {
+  display: block;
+  margin-top: 1rem;
+  font-size: .88rem;
+  color: var(--ink-soft);
+}
+.rp-rsvp__label + .rp-field { margin-top: .35rem; }
+.rp-rsvp__count {
+  margin: .3rem 0 0;
+  text-align: right;
+  font-size: .75rem;
+  color: var(--ink-soft);
+}
+.rp-rsvp__choices {
+  display: flex;
+  gap: .55rem;
+  margin-top: .85rem;
+}
+.rp-field--area {
+  min-height: 6rem;
+  resize: vertical;
+}
+.rp-rsvp__send {
+  margin-top: 1.1rem;
+  width: 100%;
 }
 .rp-field {
   width: 100%;
@@ -954,34 +1226,239 @@ html[lang="hi"] .rp-card__my { letter-spacing: 0; text-transform: none; }
   color: #fffaf0;
 }
 
-/* Footer */
+/* Footer — night sky copy + wish lantern */
 .rp-footer {
-  position: relative;
-  min-height: 70svh;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 2rem 1.15rem 3rem;
-  text-align: center;
+  --footer-ink: #f3e6c8;
+  --footer-ink-soft: #e5d3b3;
+  --footer-gold: #f0d78a;
+}
+.rp-footer .ssl__content {
+  z-index: 3;
   overflow: hidden;
 }
-.rp-footer__sky,
-.rp-footer__front {
+.rp-footer__inner {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  width: min(90%, 21rem);
+  text-align: center;
+  box-sizing: border-box;
+  padding: 0 .35rem;
+  color: var(--footer-ink);
+}
+.rp-footer__heading {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.4rem, 11vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--footer-gold);
+  text-shadow: 0 2px 18px rgb(20 16 48 / .35);
+}
+html[lang="hi"] .rp-footer__heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 8vw, 2.35rem);
+}
+.rp-footer__message {
+  margin: .7rem 0 0;
+  color: var(--footer-ink-soft);
+  font-size: clamp(.9rem, 3.5vw, 1.02rem);
+  line-height: 1.5;
+  text-shadow: 0 1px 10px rgb(10 8 30 / .45);
+}
+.rp-footer__signoff {
+  display: block;
+  margin: 1rem 0 0;
+  color: var(--footer-ink-soft);
+  font-size: .95rem;
+}
+.rp-footer__signed {
+  margin: .15rem 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 8vw, 2.35rem);
+  line-height: 1.1;
+  color: var(--footer-gold);
+}
+html[lang="hi"] .rp-footer__signed {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 6vw, 1.75rem);
+}
+.rp-footer__hash {
+  margin: .55rem 0 0;
+  font-family: var(--font-script);
+  color: var(--footer-gold);
+  font-size: 1.15rem;
+  opacity: .92;
+}
+html[lang="hi"] .rp-footer__hash {
+  font-family: var(--font-display);
+}
+.rp-footer__wish {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  margin-top: 1.15rem;
+  min-height: 3.1rem;
+  padding: .45rem 1.35rem .45rem .45rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  color: #fbf4e6;
+  font-family: var(--font-caps);
+  font-size: clamp(.72rem, 2.9vw, .82rem);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background:
+    radial-gradient(90% 120% at 50% 120%, rgb(255 178 92 / .34), transparent 62%),
+    radial-gradient(120% 90% at 50% -20%, rgb(180 190 255 / .22), transparent 60%),
+    linear-gradient(180deg, rgb(44 46 112 / .82), rgb(30 30 86 / .86) 55%, rgb(24 20 66 / .9)),
+    linear-gradient(135deg, #fff1c1, #d9a441 28%, #8a6224 50%, #f3dfa6 72%, #b8893a);
+  background-origin: border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(220 226 255 / .28),
+    inset 0 -8px 16px rgb(255 170 80 / .13),
+    0 0 0 1px rgb(243 223 166 / .12),
+    0 0 22px rgb(255 187 98 / .22),
+    0 12px 28px rgb(16 12 52 / .5);
+  animation: rp-wish-glow 3.2s ease-in-out infinite;
+}
+html[lang="hi"] .rp-footer__wish {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-display);
+  font-size: clamp(.88rem, 3.4vw, 1rem);
+}
+.rp-footer__wish-icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  color: #5b3a14;
+  background:
+    radial-gradient(circle at 35% 30%, #fff4c8, #e0b34a 55%, #9a6c22);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .55),
+    0 2px 6px rgb(0 0 0 / .28);
+}
+.rp-footer__wish-icon svg { width: 1.15rem; height: 1.15rem; }
+.rp-footer__wish-flame { fill: #f0a33a; }
+.rp-footer__wish-text { padding-top: .05rem; }
+@keyframes rp-wish-glow {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 0 rgb(220 226 255 / .28),
+      inset 0 -8px 16px rgb(255 170 80 / .13),
+      0 0 0 1px rgb(243 223 166 / .1),
+      0 0 18px rgb(255 187 98 / .18),
+      0 12px 28px rgb(16 12 52 / .5);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgb(220 226 255 / .34),
+      inset 0 -8px 16px rgb(255 170 80 / .2),
+      0 0 0 2px rgb(243 223 166 / .18),
+      0 0 28px rgb(255 187 98 / .34),
+      0 12px 28px rgb(16 12 52 / .5);
+  }
+}
+.rp-footer__contacts {
+  margin-top: 1rem;
+  display: grid;
+  gap: .35rem;
+  font-size: .8rem;
+  color: rgb(229 211 179 / .78);
+}
+.rp-footer__link {
+  text-decoration: underline;
+  text-decoration-color: rgb(240 215 138 / .55);
+  text-underline-offset: 3px;
+  color: inherit;
+}
+
+/* Floating wish lanterns */
+.rp-footer__lanterns {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+.rp-lantern {
+  position: absolute;
+  bottom: 6%;
+  width: 5.5rem;
+  margin-left: -2.75rem;
+  animation: rp-lantern-rise var(--dur, 9s) cubic-bezier(0.22, 0.3, 0.4, 1) both;
+  will-change: transform, opacity;
+}
+.rp-lantern__sway {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: rp-lantern-sway 3.4s ease-in-out infinite alternate;
+  transform-origin: 50% 10%;
+}
+.rp-lantern__glow {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: 4.2rem;
+  height: 4.2rem;
+  margin-left: -2.1rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 186 92 / .5), rgb(255 150 60 / .18) 55%, transparent 100%);
+  filter: blur(2px);
   pointer-events: none;
 }
-.rp-footer__front { z-index: 1; }
-.rp-footer__inner { position: relative; z-index: 2; max-width: 20rem; }
-.rp-footer__hash {
-  margin-top: 1rem;
+.rp-lantern__art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgb(255 150 60 / .35));
+}
+.rp-lantern__wish {
+  position: relative;
+  z-index: 1;
+  margin-top: .45rem;
+  max-width: 11.5rem;
+  color: #fff4dc;
+  font-family: var(--font-script);
+  font-size: clamp(.95rem, 3.8vw, 1.15rem);
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 2px 10px rgb(10 8 30 / .65);
+}
+html[lang="hi"] .rp-lantern__wish {
   font-family: var(--font-display);
-  color: var(--maroon);
-  font-size: 1.15rem;
+  font-size: clamp(.82rem, 3.3vw, .98rem);
+}
+@keyframes rp-lantern-rise {
+  0% {
+    transform: translate3d(0, 18vh, 0) scale(calc(var(--s, 1) * 0.82));
+    opacity: 0;
+  }
+  8% { opacity: 1; }
+  70% { opacity: 1; }
+  100% {
+    transform: translate3d(calc(var(--dx, 0) * 1rem), -105vh, 0) scale(var(--s, 1));
+    opacity: 0;
+  }
+}
+@keyframes rp-lantern-sway {
+  from { transform: rotate(-5deg) translateX(-2px); }
+  to { transform: rotate(5deg) translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-footer__wish { animation: none; }
+  .rp-lantern, .rp-lantern__sway { animation: none; }
 }
 
 /* Map modal */

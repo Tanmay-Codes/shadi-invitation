@@ -1,53 +1,110 @@
-import { useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLang } from '@/lib/i18n'
 import { themeArt, resolveMomentSrc } from '@/lib/assets'
+import { StaticScrollLayout } from '@/components/layout'
 import { cn } from '@/lib/utils'
+
+const STACK = 3
+const FLIP_MS = 420
 
 export default function Moments({ details }) {
   const { t } = useLang()
   const block = details.moments
-  const photos = (block?.photos || []).map((p) => ({
-    ...p,
-    src: resolveMomentSrc(p.id),
-  })).filter((p) => p.src)
+  const photos = (block?.photos || [])
+    .map((p) => ({ ...p, src: resolveMomentSrc(p.id) }))
+    .filter((p) => p.src)
   const [i, setI] = useState(0)
+  const [anim, setAnim] = useState(null) // 'next' | 'prev' | null
+  const lock = useRef(false)
+
+  const flipTo = useCallback((nextIndex, dir) => {
+    if (lock.current || photos.length < 2) return
+    if (nextIndex === i) return
+    lock.current = true
+    setAnim(dir)
+    window.setTimeout(() => {
+      setI(nextIndex)
+      setAnim(null)
+      lock.current = false
+    }, FLIP_MS)
+  }, [i, photos.length])
+
+  const prev = () => flipTo((i - 1 + photos.length) % photos.length, 'prev')
+  const next = () => flipTo((i + 1) % photos.length, 'next')
+
   if (!photos.length) return null
 
-  const prev = () => setI((n) => (n - 1 + photos.length) % photos.length)
-  const next = () => setI((n) => (n + 1) % photos.length)
-  const current = photos[i]
+  const stack = Array.from({ length: Math.min(STACK, photos.length) }, (_, s) => ({
+    ...photos[(i + s) % photos.length],
+    stackIndex: s,
+  }))
 
   return (
-    <section className="rp-section" id="moments">
-      <img className="rp-art" src={themeArt.galleryBg} alt="" draggable={false} />
-      <div className="rp-section__inner">
-        <h2 className="rp-heading">{t(block.heading)}</h2>
-        <p className="rp-sub mt-2">{t(block.subheading)}</p>
+    <StaticScrollLayout
+      id="moments"
+      className="rp-moments"
+      background={themeArt.galleryBg}
+    >
+      <div className="rp-moments__stage">
+        <header className="rp-moments__head">
+          <h2 className="rp-moments__title">{t(block.heading)}</h2>
+          <p className="rp-moments__sub">{t(block.subheading)}</p>
+        </header>
 
-        <div className="rp-moments__frame">
-          <img className="rp-moments__img" src={current.src} alt={t(current.alt)} draggable={false} />
+        <div className={cn('rp-moments__deck', anim && `is-${anim}`)} aria-live="polite">
+          {[...stack].reverse().map((photo) => (
+            <article
+              key={`${photo.id}-${photo.stackIndex}`}
+              className={cn(
+                'rp-moments__polaroid',
+                `is-depth-${photo.stackIndex}`,
+                anim === 'next' && photo.stackIndex === 0 && 'is-exit-back',
+                anim === 'prev' && photo.stackIndex === 0 && 'is-exit-front',
+              )}
+            >
+              <span className="rp-moments__pin" aria-hidden="true" />
+              <img
+                className="rp-moments__photo"
+                src={photo.src}
+                alt={photo.stackIndex === 0 ? t(photo.alt) : ''}
+                draggable={false}
+              />
+            </article>
+          ))}
         </div>
 
-        <div className="rp-moments__nav">
-          <button type="button" className="rp-btn rp-btn--ghost !min-h-11 !w-11 !rounded-full !p-0" onClick={prev} aria-label={t({ en: 'Previous photo', hi: 'पिछली तस्वीर' })}>
-            <ChevronLeft size={20} />
-          </button>
+        <button
+          type="button"
+          className="rp-moments__arrow is-prev"
+          onClick={prev}
+          aria-label={t({ en: 'Previous photo', hi: 'पिछली तस्वीर' })}
+        >
+          <ChevronLeft size={22} strokeWidth={2.25} />
+        </button>
+        <button
+          type="button"
+          className="rp-moments__arrow is-next"
+          onClick={next}
+          aria-label={t({ en: 'Next photo', hi: 'अगली तस्वीर' })}
+        >
+          <ChevronRight size={22} strokeWidth={2.25} />
+        </button>
+
+        <div className="rp-moments__dots" role="tablist" aria-label={t({ en: 'Photos', hi: 'तस्वीरें' })}>
           {photos.map((p, idx) => (
             <button
               key={p.id}
               type="button"
+              role="tab"
               aria-label={t({ en: `Show photo ${idx + 1}`, hi: `तस्वीर ${idx + 1}` })}
               aria-current={idx === i ? 'true' : undefined}
               className={cn('rp-moments__dot', idx === i && 'is-on')}
-              onClick={() => setI(idx)}
+              onClick={() => flipTo(idx, idx > i ? 'next' : 'prev')}
             />
           ))}
-          <button type="button" className="rp-btn rp-btn--ghost !min-h-11 !w-11 !rounded-full !p-0" onClick={next} aria-label={t({ en: 'Next photo', hi: 'अगली तस्वीर' })}>
-            <ChevronRight size={20} />
-          </button>
         </div>
       </div>
-    </section>
+    </StaticScrollLayout>
   )
 }

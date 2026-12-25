@@ -12,8 +12,10 @@ import rsvpSky from '@/assets/theme/royal-rajasthan/rsvp-sky.webp'
 import rsvpFront from '@/assets/theme/royal-rajasthan/rsvp-front.webp'
 import rsvpScrollTop from '@/assets/theme/royal-rajasthan/rsvp-scroll-top.webp'
 import rsvpScrollBottom from '@/assets/theme/royal-rajasthan/rsvp-scroll-bottom.webp'
+import rsvpPaper from '@/assets/theme/royal-rajasthan/rsvp-paper-2.webp'
 import footerSky from '@/assets/theme/royal-rajasthan/footer-sky.webp'
 import footerFront from '@/assets/theme/royal-rajasthan/footer-front.webp'
+import footerLantern from '@/assets/theme/royal-rajasthan/footer-lantern.webp'
 import sidePicker from '@/assets/theme/royal-rajasthan/side-picker-2.webp'
 import sideGroom from '@/assets/theme/rajasthan-palace/side-groom.webp'
 import sideBride from '@/assets/theme/rajasthan-palace/side-bride.webp'
@@ -41,8 +43,10 @@ export const themeArt = {
   rsvpFront,
   rsvpScrollTop,
   rsvpScrollBottom,
+  rsvpPaper,
   footerSky,
   footerFront,
+  footerLantern,
   sidePicker,
   sideGroom,
   sideBride,

@@ -10,6 +10,7 @@ import Events from '@/components/Events'
 import Moments from '@/components/Moments'
 import Rsvp from '@/components/Rsvp'
 import Footer from '@/components/Footer'
+import { AppLayout } from '@/components/layout'
 import { cn } from '@/lib/utils'
 
 export default function AppShell() {
@@ -95,12 +96,14 @@ export default function AppShell() {
                 introGone && 'is-entered',
               )}
             >
-              <Hero details={details} enter={contentEnter} />
-              <Families details={details} />
-              <Events details={details} />
-              <Moments details={details} />
-              <Rsvp details={details} />
-              <Footer details={details} />
+              <AppLayout>
+                <Hero details={details} enter={contentEnter} />
+                <Families details={details} />
+                <Events details={details} />
+                <Moments details={details} />
+                <Rsvp details={details} />
+                <Footer details={details} />
+              </AppLayout>
             </main>
           )}
         </div>
