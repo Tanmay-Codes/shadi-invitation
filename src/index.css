@@ -208,9 +208,9 @@ html[lang="hi"] .font-caps { letter-spacing: 0; text-transform: none; }
   overflow: hidden;
 }
 .dsl__screen--hold {
-  /* sticky hold runway — taller than one screen so content can pin then lift */
+  /* Keep the date content centered for one viewport of scroll before Families. */
   height: auto;
-  min-height: calc(var(--screen-h) * 1.55);
+  min-height: calc(var(--screen-h) * 2);
   max-height: none;
   overflow: visible;
   position: relative;
@@ -227,7 +227,7 @@ html[lang="hi"] .font-caps { letter-spacing: 0; text-transform: none; }
   box-sizing: border-box;
   height: var(--screen-h);
   width: 100%;
-  padding: 2svh 1.15rem 46svh;
+  padding: 2svh 1.15rem;
   gap: .7rem;
 }
 
