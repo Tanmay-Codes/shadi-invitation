@@ -1,19 +1,24 @@
-import { Phone } from 'lucide-react'
 import { useLang } from '@/lib/i18n'
-import Mandala from '@/assets/svg/Mandala'
+import { themeArt } from '@/lib/assets'
+
 export default function Footer({ details }) {
   const { t } = useLang()
   const f = details.footer
   return (
-    <footer className="relative overflow-hidden px-5 pb-32 pt-16 text-center">
-      <Mandala className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 text-primary/10" />
-      <div className="relative">
-        <p className="section-title font-display text-2xl">{t(f.message)}</p>
-        <p className="mt-3 text-primary">{f.hashtag}</p>
-        <div className="mt-6 flex flex-col items-center gap-2 text-sm text-muted-foreground">
-          {f.contacts.map((c, i) => <a key={i} href={`tel:${c.phone}`} className="inline-flex items-center gap-2"><Phone size={14} />{t(c.name)} · {c.phone}</a>)}
+    <footer className="rp-footer">
+      <img className="rp-footer__sky" src={themeArt.footerSky} alt="" draggable={false} />
+      <img className="rp-footer__front" src={themeArt.footerFront} alt="" draggable={false} />
+      <div className="rp-footer__inner">
+        <h2 className="rp-heading">{t(f.heading || { en: 'Thank You', hi: 'धन्यवाद' })}</h2>
+        <p className="mt-3 text-[var(--ink)]">{t(f.message)}</p>
+        <p className="rp-footer__hash">{f.hashtag}</p>
+        <div className="mt-5 grid gap-2 text-sm text-[var(--ink-soft)]">
+          {(f.contacts || []).map((c) => (
+            <a key={c.phone} className="underline decoration-[var(--gold)] underline-offset-4" href={`tel:${c.phone}`}>
+              {t(c.name)} · {c.phone}
+            </a>
+          ))}
         </div>
-        <Mandala className="mx-auto mt-8 h-12 w-12 text-gold/80" />
       </div>
     </footer>
   )

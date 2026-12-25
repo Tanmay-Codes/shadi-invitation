@@ -5,28 +5,48 @@
     "hi": "तनमय संग सोनल"
   },
   "theme": {
-    "_help": "Optional colour overrides as HSL triplets, e.g. \"36 96% 55%\". Leave an entry out to keep the default.",
-    "primary": "36 96% 55%",
-    "secondary": "340 70% 48%",
-    "background": "330 70% 8%"
+    "_help": "Rajasthan Palace palette. Colours as hex (preferred) or HSL triplets.",
+    "style": "rajasthan-palace",
+    "canvas": "#faf6f1",
+    "ink": "#4a2a1c",
+    "inkSoft": "#7a5844",
+    "maroon": "#6e2418",
+    "terracotta": "#9c4a33",
+    "gold": "#b8863b",
+    "goldSoft": "#f3e7cf",
+    "blush": "#ede8e3",
+    "porcelain": "#f5efe9",
+    "line": "#e3d9d2",
+    "primary": "36 55% 48%",
+    "secondary": "16 50% 40%",
+    "background": "36 33% 97%",
+    "foreground": "18 45% 20%"
   },
   "couple": {
     "groom": {
       "en": "Tanmay",
+      "hi": "तनमय"
+    },
+    "groomFull": {
+      "en": "Hridayansh Tanmay Agrawal",
       "hi": "हृदयांश तनमय अग्रवाल"
     },
     "bride": {
       "en": "Sonal",
+      "hi": "सोनल"
+    },
+    "brideFull": {
+      "en": "Hridayakarnika Sonal Gupta",
       "hi": "हृदयकर्णिका सोनल गुप्ता"
     },
     "weds": {
-      "en": "weds",
+      "en": "&",
       "hi": "संग"
     }
   },
   "blessing": {
     "line1": {
-      "en": "|| Shri Ganeshaya Namah ||",
+      "en": "|| Shree Ganeshaya Namah ||",
       "hi": "॥ श्री गणेशाय नमः ॥"
     },
     "line2": {
@@ -36,16 +56,54 @@
   },
   "invitation": {
     "heading": {
-      "en": "You are warmly invited",
-      "hi": "आप सादर आमंत्रित हैं"
+      "en": "Together with our families, we invite you to the wedding of",
+      "hi": "परिवारजनों सहित हम आपको आमंत्रित करते हैं — शुभ विवाह"
     },
     "body": {
       "en": "With the blessings of the Almighty and our elders, we invite you and your family to the wedding of Tanmay, son of Smt. Renu and Shri Rahul Agrawal, and Sonal, daughter of Smt. Saroj and Shri Paras Nath Gupta. Please join us and bless the couple.",
       "hi": "परमपिता परमेश्वर एवं बड़ों के आशीर्वाद से, श्रीमती रेनू एवं श्री राहुल अग्रवाल के सुपुत्र तनमय तथा श्रीमती सरोज एवं श्री पारस नाथ गुप्ता की सुपुत्री सोनल के शुभ विवाह में आप सपरिवार सादर आमंत्रित हैं। कृपया पधारकर नवयुगल को अपना शुभाशीर्वाद प्रदान करें।"
     },
     "extra": {
-      "en": "Haldi: 18 January 2027. Wedding celebrations: 20 January 2027 at Shambhoo Barakh, Prayagraj, Prayagraj.",
+      "en": "Haldi: 18 January 2027. Wedding celebrations: 20 January 2027 at Shambhoo Barakh, Prayagraj.",
       "hi": "हल्दी रस्म: 18 जनवरी 2027। विवाह समारोह: 20 जनवरी 2027, शंभू बरख, प्रयागराज।"
+    },
+    "saveTheDate": {
+      "en": "Save the Date",
+      "hi": "तिथि सुरक्षित रखें"
+    }
+  },
+  "families": {
+    "heading": {
+      "en": "The Families",
+      "hi": "परिवारजन"
+    },
+    "groom": {
+      "name": {
+        "en": "Hridayansh Tanmay Agrawal",
+        "hi": "हृदयांश तनमय अग्रवाल"
+      },
+      "parents": {
+        "en": "Son of Smt. Renu Agrawal & Shri Rahul Agrawal",
+        "hi": "श्रीमती रेनू अग्रवाल एवं श्री राहुल अग्रवाल के सुपुत्र"
+      },
+      "line": {
+        "en": "With love from Smt. Mohini Agrawal",
+        "hi": "स्नेह सहित श्रीमती मोहिनी अग्रवाल"
+      }
+    },
+    "bride": {
+      "name": {
+        "en": "Hridayakarnika Sonal Gupta",
+        "hi": "हृदयकर्णिका सोनल गुप्ता"
+      },
+      "parents": {
+        "en": "Daughter of Smt. Saroj Gupta & Shri Paras Nath Gupta",
+        "hi": "श्रीमती सरोज गुप्ता एवं श्री पारस नाथ गुप्ता की सुपुत्री"
+      },
+      "line": {
+        "en": "With blessings from both families",
+        "hi": "दोनों परिवारों के आशीर्वाद सहित"
+      }
     }
   },
   "inviters": {
@@ -96,145 +154,181 @@
       }
     ]
   },
-  "events": [
-    {
-      "id": "haldi",
-      "icon": "🌼",
-      "title": {
-        "en": "Haldi Ceremony",
-        "hi": "हल्दी रस्म"
-      },
-      "date": "2027-01-18",
-      "start": "10:00",
-      "end": "12:00",
-      "venue": {
-        "en": "Rajat Niwas, Mirapur, Prayagraj",
-        "hi": "रजत निवास, मीरापुर, प्रयागराज"
-      },
-      "address": "Rajat Niwas, Mirapur, Prayagraj, Uttar Pradesh, India",
-      "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d252.17894784304215!2d81.82687055978784!3d25.426670823104786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398535292f2abb55%3A0x875de8532feb9308!2s397%2C%20Meerapur%20Rd%2C%20Malviyanagar%2C%20Prayagraj%2C%20Uttar%20Pradesh%20211003!5e0!3m2!1sen!2sin!4v1798129804324!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
-      "description": {
-        "en": "Join us for the auspicious Haldi ceremony.",
-        "hi": "हल्दी की शुभ रस्म।"
-      },
-      "quote": {
-        "en": "With joy in our hearts, we celebrate together.",
-        "hi": "मंगलमय अवसर पर सपरिवार पधारकर उत्सव की शोभा बढ़ाएँ।"
-      },
-      "dress": {
-        "en": "Traditional festive attire",
-        "hi": "पारंपरिक एवं उत्सवी परिधान"
-      }
-    },
-    {
-      "id": "ghudchaadi",
-      "icon": "🐎",
-      "title": {
-        "en": "Ghudchadhi & Baraat",
-        "hi": "घुड़चढ़ी एवं बारात"
-      },
-      "date": "2027-01-20",
-      "start": "11:00",
-      "end": "13:00",
-      "venue": {
-        "en": "Shambhoo Barakh, Prayagraj, Prayagraj",
-        "hi": "शंभू बरख, प्रयागराज"
-      },
-      "address": "Shambhoo Barrack, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
-      "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.5855576084487!2d81.81211028222893!3d25.452115819656534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399acb3484475f1f%3A0x2206e2c9e3777d3!2sJamclef%20Academy%20of%20Music!5e0!3m2!1sen!2sin!4v1798129644144!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
-      "description": {
-        "en": "Ghudchadhi and the wedding procession begin at 11:00 AM, followed by lunch at 1:00 PM.",
-        "hi": "प्रातः 11:00 बजे घुड़चढ़ी एवं बारात। दोपहर 1:00 बजे भोजन।"
-      },
-      "quote": {
-        "en": "With joy in our hearts, we celebrate together.",
-        "hi": "मंगलमय अवसर पर सपरिवार पधारकर उत्सव की शोभा बढ़ाएँ।"
-      },
-      "dress": {
-        "en": "Traditional festive attire",
-        "hi": "पारंपरिक एवं उत्सवी परिधान"
-      }
-    },
-    {
-      "id": "jaymala",
-      "icon": "💐",
-      "title": {
-        "en": "Jaymala & Pheras",
-        "hi": "जयमाला एवं फेरे"
-      },
-      "date": "2027-01-20",
-      "start": "15:00",
-      "end": "17:00",
-      "venue": {
-        "en": "SShambhoo Barakh, Prayagraj, Prayagraj",
-        "hi": "शंभू बरख, प्रयागराज"
-      },
-      "address": "Shambhoo Barakh, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
-      "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.5855576084487!2d81.81211028222893!3d25.452115819656534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399acb3484475f1f%3A0x2206e2c9e3777d3!2sJamclef%20Academy%20of%20Music!5e0!3m2!1sen!2sin!4v1798129644144!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
-      "description": {
-        "en": "Jaymala and the sacred wedding pheras at 3:00 PM.",
-        "hi": "अपराह्न 3:00 बजे जयमाला एवं फेरे।"
-      },
-      "quote": {
-        "en": "With joy in our hearts, we celebrate together.",
-        "hi": "मंगलमय अवसर पर सपरिवार पधारकर उत्सव की शोभा बढ़ाएँ।"
-      },
-      "dress": {
-        "en": "Traditional festive attire",
-        "hi": "पारंपरिक एवं उत्सवी परिधान"
-      }
-    },
-    {
-      "id": "wedding",
-      "icon": "🪔",
-      "title": {
-        "en": "Wedding Ceremony",
-        "hi": "शुभ विवाह समारोह"
-      },
-      "date": "2027-01-20",
-      "start": "19:00",
-      "end": "21:00",
-      "venue": {
-        "en": "Shambhoo Barakh, Prayagraj",
-        "hi": "शंभू बरख, प्रयागराज"
-      },
-      "address": "Shambhoo Barakh, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
-      "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.5855576084487!2d81.81211028222893!3d25.452115819656534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399acb3484475f1f%3A0x2206e2c9e3777d3!2sJamclef%20Academy%20of%20Music!5e0!3m2!1sen!2sin!4v1798129644144!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
-      "description": {
-        "en": "Wedding celebrations begin at 7:00 PM.",
-        "hi": "शुभ विवाह समारोह सायं 7:00 बजे से।"
-      },
-      "quote": {
-        "en": "With joy in our hearts, we celebrate together.",
-        "hi": "मंगलमय अवसर पर सपरिवार पधारकर उत्सव की शोभा बढ़ाएँ।"
-      },
-      "dress": {
-        "en": "Traditional festive attire",
-        "hi": "पारंपरिक एवं उत्सवी परिधान"
-      }
-    }
-  ],
-  "rsvp": {
+  "events": {
     "heading": {
-      "en": "Will you join the baraat?",
-      "hi": "क्या आप बारात में शामिल होंगे?"
+      "en": "Wedding Festivities",
+      "hi": "उत्सव कार्यक्रम"
+    },
+    "sidePrompt": {
+      "en": "Whose side are you on?",
+      "hi": "आप किस ओर से हैं?"
+    },
+    "groomSide": {
+      "en": "Team Groom",
+      "hi": "वर पक्ष"
+    },
+    "brideSide": {
+      "en": "Team Bride",
+      "hi": "वधू पक्ष"
+    },
+    "list": [
+      {
+        "id": "haldi",
+        "illustration": "haldi",
+        "side": "both",
+        "title": {
+          "en": "Haldi",
+          "hi": "हल्दी"
+        },
+        "date": "2027-01-18",
+        "start": "10:00",
+        "end": "12:00",
+        "venue": {
+          "en": "Rajat Niwas, Mirapur, Prayagraj",
+          "hi": "रजत निवास, मीरापुर, प्रयागराज"
+        },
+        "address": "Rajat Niwas, Mirapur, Prayagraj, Uttar Pradesh, India",
+        "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d252.17894784304215!2d81.82687055978784!3d25.426670823104786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398535292f2abb55%3A0x875de8532feb9308!2s397%2C%20Meerapur%20Rd%2C%20Malviyanagar%2C%20Prayagraj%2C%20Uttar%20Pradesh%20211003!5e0!3m2!1sen!2sin!4v1798129804324!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+        "description": {
+          "en": "Join us for the auspicious Haldi ceremony.",
+          "hi": "हल्दी की शुभ रस्म।"
+        },
+        "dress": {
+          "en": "Traditional festive attire",
+          "hi": "पारंपरिक एवं उत्सवी परिधान"
+        }
+      },
+      {
+        "id": "ghudchaadi",
+        "illustration": "sangeet",
+        "side": "groom",
+        "title": {
+          "en": "Ghudchadhi & Baraat",
+          "hi": "घुड़चढ़ी एवं बारात"
+        },
+        "date": "2027-01-20",
+        "start": "11:00",
+        "end": "13:00",
+        "venue": {
+          "en": "Shambhoo Barakh, Prayagraj",
+          "hi": "शंभू बरख, प्रयागराज"
+        },
+        "address": "Shambhoo Barrack, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
+        "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.5855576084487!2d81.81211028222893!3d25.452115819656534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399acb3484475f1f%3A0x2206e2c9e3777d3!2sJamclef%20Academy%20of%20Music!5e0!3m2!1sen!2sin!4v1798129644144!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+        "description": {
+          "en": "Ghudchadhi and the wedding procession begin at 11:00 AM, followed by lunch at 1:00 PM.",
+          "hi": "प्रातः 11:00 बजे घुड़चढ़ी एवं बारात। दोपहर 1:00 बजे भोजन।"
+        },
+        "dress": {
+          "en": "Traditional festive attire",
+          "hi": "पारंपरिक एवं उत्सवी परिधान"
+        }
+      },
+      {
+        "id": "jaymala",
+        "illustration": "wedding",
+        "side": "both",
+        "title": {
+          "en": "Jaymala & Pheras",
+          "hi": "जयमाला एवं फेरे"
+        },
+        "date": "2027-01-20",
+        "start": "15:00",
+        "end": "17:00",
+        "venue": {
+          "en": "Shambhoo Barakh, Prayagraj",
+          "hi": "शंभू बरख, प्रयागराज"
+        },
+        "address": "Shambhoo Barakh, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
+        "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.5855576084487!2d81.81211028222893!3d25.452115819656534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399acb3484475f1f%3A0x2206e2c9e3777d3!2sJamclef%20Academy%20of%20Music!5e0!3m2!1sen!2sin!4v1798129644144!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+        "description": {
+          "en": "Jaymala and the sacred wedding pheras at 3:00 PM.",
+          "hi": "अपराह्न 3:00 बजे जयमाला एवं फेरे।"
+        },
+        "dress": {
+          "en": "Traditional festive attire",
+          "hi": "पारंपरिक एवं उत्सवी परिधान"
+        }
+      },
+      {
+        "id": "wedding",
+        "illustration": "reception",
+        "side": "both",
+        "title": {
+          "en": "Wedding Ceremony",
+          "hi": "शुभ विवाह समारोह"
+        },
+        "date": "2027-01-20",
+        "start": "19:00",
+        "end": "21:00",
+        "venue": {
+          "en": "Shambhoo Barakh, Prayagraj",
+          "hi": "शंभू बरख, प्रयागराज"
+        },
+        "address": "Shambhoo Barakh, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
+        "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.5855576084487!2d81.81211028222893!3d25.452115819656534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399acb3484475f1f%3A0x2206e2c9e3777d3!2sJamclef%20Academy%20of%20Music!5e0!3m2!1sen!2sin!4v1798129644144!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+        "description": {
+          "en": "Wedding celebrations begin at 7:00 PM.",
+          "hi": "शुभ विवाह समारोह सायं 7:00 बजे से।"
+        },
+        "dress": {
+          "en": "Traditional festive attire",
+          "hi": "पारंपरिक एवं उत्सवी परिधान"
+        }
+      }
+    ]
+  },
+  "moments": {
+    "heading": {
+      "en": "Our Moments",
+      "hi": "हमारे पल"
     },
     "subheading": {
-      "en": "Tell us you're coming — and shower the couple with flowers!",
-      "hi": "हमें बताइए कि आप आ रहे हैं — और नवदंपति पर फूल बरसाइए!"
+      "en": "A few memories before forever",
+      "hi": "सदा के लिए कुछ यादें"
+    },
+    "_help": "Drop files named photo-1.jpg (or .webp/.png) into src/assets/moments/. Until then SVG placeholders are used.",
+    "photos": [
+      { "id": "photo-1", "alt": { "en": "Moment 1", "hi": "पल 1" } },
+      { "id": "photo-2", "alt": { "en": "Moment 2", "hi": "पल 2" } },
+      { "id": "photo-3", "alt": { "en": "Moment 3", "hi": "पल 3" } },
+      { "id": "photo-4", "alt": { "en": "Moment 4", "hi": "पल 4" } },
+      { "id": "photo-5", "alt": { "en": "Moment 5", "hi": "पल 5" } }
+    ]
+  },
+  "rsvp": {
+    "heading": {
+      "en": "Will You Join Us?",
+      "hi": "क्या आप हमारे साथ होंगे?"
+    },
+    "subheading": {
+      "en": "Please let us know by 10 January if you can come.",
+      "hi": "कृपया 10 जनवरी तक बताएँ कि आप आ पाएँगे।"
     },
     "deadline": {
       "en": "Kindly RSVP before the wedding",
       "hi": "कृपया विवाह से पूर्व अपनी उपस्थिति की सूचना दें"
+    },
+    "accept": {
+      "en": "Joyfully Accept",
+      "hi": "सहर्ष स्वीकार"
+    },
+    "decline": {
+      "en": "Regretfully Decline",
+      "hi": "क्षमा सहित असमर्थ"
     },
     "whatsappNumber": "+918009700174",
     "email": "tanmayagcode@gmail.com",
     "maxGuests": 10
   },
   "footer": {
+    "heading": {
+      "en": "Thank You",
+      "hi": "धन्यवाद"
+    },
     "message": {
-      "en": "Your presence and blessings are our greatest gift",
-      "hi": "आपकी उपस्थिति एवं शुभाशीर्वाद ही हमारा सबसे बड़ा उपहार है"
+      "en": "Your presence, love and blessings mean more to us than we can say. We cannot wait to celebrate this beautiful beginning with you.",
+      "hi": "आपकी उपस्थिति, स्नेह एवं आशीर्वाद हमारे लिए अनमोल हैं। हम इस शुभ आरंभ को आपके साथ मनाने के लिए उत्सुक हैं।"
     },
     "hashtag": "#TanmayWedsSonal",
     "contacts": [
