@@ -337,6 +337,20 @@ html[lang="hi"] .font-caps { letter-spacing: 0; text-transform: none; }
   font-size: 1rem;
   max-width: min(28rem, calc(100vw - 2rem));
 }
+.rp-boot__progress {
+  width: min(16rem, calc(100vw - 4rem));
+  height: .45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(184 134 59 / .2);
+}
+.rp-boot__progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #b8863b;
+  transition: width .18s ease-out;
+}
 .rp-boot__retry {
   padding: .55rem 1rem;
   border: 1px solid #b8863b;

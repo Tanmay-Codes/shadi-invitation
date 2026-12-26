@@ -7,7 +7,7 @@ import { themeArt } from '@/lib/assets'
  * Door opens over the invite. Content is mounted underneath as soon as the
  * video starts, then fades/zooms in when the door zoom begins — no black gap.
  */
-export default function IntroDoor({ onReveal, onContentEnter, onOpen, onStartMusic, onVideoReady, onVideoError, canOpen = false }) {
+export default function IntroDoor({ onReveal, onContentEnter, onOpen, onStartMusic, onVideoReady, onVideoProgress, onVideoError, canOpen = false }) {
   const { t } = useLang()
   const videoRef = useRef(null)
   const revealed = useRef(false)
@@ -22,28 +22,59 @@ export default function IntroDoor({ onReveal, onContentEnter, onOpen, onStartMus
   useEffect(() => {
     const controller = new AbortController()
     let objectUrl
+    let lastProgressAt = Date.now()
+    let stalled = false
+    const stallWatch = window.setInterval(() => {
+      if (!controller.signal.aborted && Date.now() - lastProgressAt > 45000) {
+        stalled = true
+        controller.abort()
+      }
+    }, 5000)
 
     fetch(themeArt.introVideo, { signal: controller.signal })
-      .then((response) => {
+      .then(async (response) => {
         if (!response.ok) throw new Error(`Intro video request failed: ${response.status}`)
-        return response.blob()
+        const total = Number(response.headers.get('content-length')) || 0
+        if (!response.body?.getReader) {
+          const blob = await response.blob()
+          onVideoProgress?.({ loaded: blob.size, total: blob.size })
+          return blob
+        }
+        const reader = response.body.getReader()
+        const chunks = []
+        let loaded = 0
+        while (true) {
+          const { done, value } = await reader.read()
+          if (done) break
+          chunks.push(value)
+          loaded += value.byteLength
+          lastProgressAt = Date.now()
+          onVideoProgress?.({ loaded, total })
+        }
+        return new Blob(chunks, { type: response.headers.get('content-type') || 'video/mp4' })
       })
       .then((videoBlob) => {
+        if (controller.signal.aborted) return
         objectUrl = URL.createObjectURL(videoBlob)
         setVideoSrc(objectUrl)
+        // The full MP4 is now local. Do not wait for loadeddata here: some
+        // mobile browsers defer that event until playback is requested.
+        onVideoReady?.(true)
       })
       .catch((error) => {
-        if (error.name !== 'AbortError') {
+        if (error.name !== 'AbortError' || stalled) {
           setVideoError(true)
-          onVideoError?.()
+          onVideoError?.(true)
         }
       })
+      .finally(() => window.clearInterval(stallWatch))
 
     return () => {
       controller.abort()
+      window.clearInterval(stallWatch)
       if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
-  }, [onVideoError])
+  }, [onVideoError, onVideoProgress, onVideoReady])
 
   const finish = () => {
     if (fading.current) return
@@ -112,12 +143,11 @@ export default function IntroDoor({ onReveal, onContentEnter, onOpen, onStartMus
           src={videoSrc || undefined}
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
           disablePictureInPicture
           aria-hidden="true"
           tabIndex={-1}
           onTimeUpdate={onTimeUpdate}
-          onLoadedData={() => onVideoReady?.()}
           onPlaying={() => setVideoStarted(true)}
           onEnded={finish}
         />

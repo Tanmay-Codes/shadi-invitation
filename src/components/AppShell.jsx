@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils'
 export default function AppShell() {
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'hi')
   const [introVideoReady, setIntroVideoReady] = useState(false)
+  const [introProgress, setIntroProgress] = useState({ loaded: 0, total: 0 })
   const [introFailed, setIntroFailed] = useState(false)
   const [heroAssetsReady, setHeroAssetsReady] = useState(false)
   const [inviteReady, setInviteReady] = useState(false) // mounted under door
@@ -134,7 +135,8 @@ export default function AppShell() {
 
       {!introGone && (
         <IntroDoor
-          onVideoReady={() => setIntroVideoReady(true)}
+          onVideoReady={setIntroVideoReady}
+          onVideoProgress={setIntroProgress}
           onVideoError={setIntroFailed}
           canOpen={introVideoReady && heroAssetsReady}
           onReveal={() => setInviteReady(true)}
@@ -150,9 +152,30 @@ export default function AppShell() {
           <span className="rp-boot__spinner" aria-hidden="true" />
           <p>{introFailed
             ? t({ en: 'The intro video could not load. Check your connection and retry.', hi: 'वीडियो लोड नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।' })
-            : !introVideoReady
-              ? t({ en: 'Downloading the intro video…', hi: 'परिचय वीडियो डाउनलोड हो रहा है…' })
-              : t({ en: 'Preparing the first screen…', hi: 'पहली स्क्रीन तैयार हो रही है…' })}</p>
+            : !introVideoReady && introProgress.total > 0
+              ? t({
+                  en: `Downloading the intro video… ${Math.min(100, Math.round((introProgress.loaded / introProgress.total) * 100))}%`,
+                  hi: `परिचय वीडियो डाउनलोड हो रहा है… ${Math.min(100, Math.round((introProgress.loaded / introProgress.total) * 100))}%`,
+                })
+              : !introVideoReady && introProgress.loaded > 0
+                ? t({
+                    en: `Downloading the intro video… ${Math.ceil(introProgress.loaded / 1024)} KB`,
+                    hi: `परिचय वीडियो डाउनलोड हो रहा है… ${Math.ceil(introProgress.loaded / 1024)} KB`,
+                  })
+                : !introVideoReady
+                  ? t({ en: 'Downloading the intro video…', hi: 'परिचय वीडियो डाउनलोड हो रहा है…' })
+                  : t({ en: 'Preparing the first screen…', hi: 'पहली स्क्रीन तैयार हो रही है…' })}</p>
+          {!introFailed && !introVideoReady && introProgress.total > 0 && (
+            <div
+              className="rp-boot__progress"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.min(100, Math.round((introProgress.loaded / introProgress.total) * 100))}
+            >
+              <span style={{ width: `${Math.min(100, (introProgress.loaded / introProgress.total) * 100)}%` }} />
+            </div>
+          )}
           {introFailed && (
             <button type="button" className="rp-boot__retry" onClick={() => window.location.reload()}>
               {t({ en: 'Retry', hi: 'फिर कोशिश करें' })}
