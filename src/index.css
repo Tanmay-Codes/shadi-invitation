@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light only;
   --canvas: #faf6f1;
   --ink: #4a2a1c;
   --ink-soft: #7a5844;
