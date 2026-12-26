@@ -251,12 +251,12 @@
         }
       },
       {
-        "id": "wedding",
+        "id": "Reception",
         "illustration": "reception",
         "side": "both",
         "title": {
-          "en": "Wedding Ceremony",
-          "hi": "शुभ विवाह समारोह"
+          "en": "Wedding Reception",
+          "hi": "प्रीतिभोज"
         },
         "date": "2027-01-20",
         "start": "19:00",
