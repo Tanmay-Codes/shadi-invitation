@@ -46,6 +46,20 @@ html[lang="hi"] {
   --font-caps: "Tiro Devanagari Hindi", "Cormorant Garamond", serif;
 }
 
+/* Samsung Internet can prefer explicit site styles over its force-dark pass. */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: only light; }
+  body {
+    background: #0f0b12;
+    color: var(--ink);
+  }
+  .rp-shell { background: radial-gradient(ellipse at 50% 0%, #2a1a14 0%, #0f0b12 55%); }
+  .rp-stage {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+}
+
 * { border-color: var(--line); -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 /* overflow-x must stay visible — clip/hidden on html/body kills position:sticky */
