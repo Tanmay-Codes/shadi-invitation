@@ -46,20 +46,6 @@ html[lang="hi"] {
   --font-caps: "Tiro Devanagari Hindi", "Cormorant Garamond", serif;
 }
 
-/* Samsung Internet can prefer explicit site styles over its force-dark pass. */
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: only light; }
-  body {
-    background: #0f0b12;
-    color: var(--ink);
-  }
-  .rp-shell { background: radial-gradient(ellipse at 50% 0%, #2a1a14 0%, #0f0b12 55%); }
-  .rp-stage {
-    background: var(--canvas);
-    color: var(--ink);
-  }
-}
-
 * { border-color: var(--line); -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 /* overflow-x must stay visible — clip/hidden on html/body kills position:sticky */
@@ -1668,5 +1654,51 @@ html[lang="hi"] .rp-lantern__wish {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Keep the invitation palette unchanged when the device prefers dark mode. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: only light;
+    --canvas: #faf6f1;
+    --ink: #4a2a1c;
+    --ink-soft: #7a5844;
+    --maroon: #6e2418;
+    --terracotta: #9c4a33;
+    --gold: #b8863b;
+    --gold-soft: #f3e7cf;
+    --blush: #ede8e3;
+    --porcelain: #f5efe9;
+    --line: #e3d9d2;
+    --background: 36 33% 97%;
+    --foreground: 18 45% 20%;
+    --primary: 36 55% 48%;
+    --primary-foreground: 40 40% 98%;
+    --secondary: 16 50% 40%;
+    --secondary-foreground: 40 40% 98%;
+    --muted: 30 20% 90%;
+    --muted-foreground: 20 20% 40%;
+    --accent: 30 30% 92%;
+    --accent-foreground: 18 45% 20%;
+    --border: 30 20% 80%;
+    --ring: 36 55% 48%;
+  }
+  body {
+    background: #0f0b12;
+    color: #4a2a1c;
+  }
+  .rp-shell {
+    background: radial-gradient(ellipse at 50% 0%, #2a1a14 0%, #0f0b12 55%);
+  }
+  .rp-stage {
+    background: #faf6f1;
+    color: #4a2a1c;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    color-scheme: only light;
   }
 }
