@@ -28,7 +28,7 @@
       "hi": "तनमय"
     },
     "groomFull": {
-      "en": "Hridayansh Tanmay Agrawal",
+      "en": "Tanmay Agrawal",
       "hi": "हृदयांश तनमय अग्रवाल"
     },
     "bride": {
@@ -36,7 +36,7 @@
       "hi": "सोनल"
     },
     "brideFull": {
-      "en": "Hridayakarnika Sonal Gupta",
+      "en": "Sonal Gupta",
       "hi": "हृदयकर्णिका सोनल गुप्ता"
     },
     "weds": {
@@ -64,8 +64,8 @@
       "hi": "परमपिता परमेश्वर एवं बड़ों के आशीर्वाद से, श्रीमती रेनू एवं श्री राहुल अग्रवाल के सुपुत्र तनमय तथा श्रीमती सरोज एवं श्री पारस नाथ गुप्ता की सुपुत्री सोनल के शुभ विवाह में आप सपरिवार सादर आमंत्रित हैं। कृपया पधारकर नवयुगल को अपना शुभाशीर्वाद प्रदान करें।"
     },
     "extra": {
-      "en": "Haldi: 18 January 2027. Wedding celebrations: 20 January 2027 at Shambhoo Barrack, Prayagraj.",
-      "hi": "हल्दी रस्म: 18 जनवरी 2027। विवाह समारोह: 20 जनवरी 2027, शंभू बैरिक, प्रयागराज।"
+      "en": "Haldi: 18 January 2027. Wedding celebrations: 20 January 2027 at 1 A Shambhoo Barrack, Prayagraj.",
+      "hi": "हल्दी रस्म: 18 जनवरी 2027। विवाह समारोह: 20 जनवरी 2027, 1 A शंभू बैरिक, प्रयागराज।"
     },
     "saveTheDate": {
       "en": "Save the Date",
@@ -79,7 +79,7 @@
     },
     "groom": {
       "name": {
-        "en": "Hridayansh Tanmay Agrawal",
+        "en": "Tanmay Agrawal",
         "hi": "हृदयांश तनमय अग्रवाल"
       },
       "parents": {
@@ -93,7 +93,7 @@
     },
     "bride": {
       "name": {
-        "en": "Hridayakarnika Sonal Gupta",
+        "en": "Sonal Gupta",
         "hi": "हृदयकर्णिका सोनल गुप्ता"
       },
       "parents": {
@@ -184,10 +184,10 @@
         "start": "10:00",
         "end": "12:00",
         "venue": {
-          "en": "Rajat Niwas, Mirapur, Prayagraj",
+          "en": "Rajat Niwas, Meerapur, Prayagraj",
           "hi": "रजत निवास, मीरापुर, प्रयागराज"
         },
-        "address": "Rajat Niwas, Mirapur, Prayagraj, Uttar Pradesh, India",
+        "address": "Rajat Niwas, Meerapur, Prayagraj, Uttar Pradesh, India",
         "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d252.17894784304215!2d81.82687055978784!3d25.426670823104786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398535292f2abb55%3A0x875de8532feb9308!2s397%2C%20Meerapur%20Rd%2C%20Malviyanagar%2C%20Prayagraj%2C%20Uttar%20Pradesh%20211003!5e0!3m2!1sen!2sin!4v1798129804324!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
         "description": {
           "en": "Join us for the auspicious Haldi ceremony.",
@@ -210,10 +210,10 @@
         "start": "11:00",
         "end": "13:00",
         "venue": {
-          "en": "Shambhoo Barrack, Prayagraj",
-          "hi": "शंभू बैरिक, प्रयागराज"
+          "en": "1 A Shambhoo Barrack, Prayagraj",
+          "hi": "1 A शंभू बैरिक, प्रयागराज"
         },
-        "address": "Shambhoo Barrack, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
+        "address": "1 A Shambhoo Barrack, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
         "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.5855576084487!2d81.81211028222893!3d25.452115819656534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399acb3484475f1f%3A0x2206e2c9e3777d3!2sJamclef%20Academy%20of%20Music!5e0!3m2!1sen!2sin!4v1798129644144!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
         "description": {
           "en": "Ghudchadhi and the wedding procession begin at 11:00 AM, followed by lunch at 1:00 PM.",
@@ -229,21 +229,21 @@
         "illustration": "wedding",
         "side": "both",
         "title": {
-          "en": "Jaymala & Pheras",
-          "hi": "जयमाला एवं फेरे"
+          "en": "Jaymala & Wedding Ritual",
+          "hi": "जयमाला एवं विवाह की रस्में"
         },
         "date": "2027-01-20",
         "start": "15:00",
         "end": "17:00",
         "venue": {
-          "en": "Shambhoo Barrack, Prayagraj",
-          "hi": "शंभू बैरिक, प्रयागराज"
+          "en": "1 A Shambhoo Barrack, Prayagraj",
+          "hi": "1 A शंभू बैरिक, प्रयागराज"
         },
-        "address": "Shambhoo Barrack, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
+        "address": "1 A Shambhoo Barrack, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
         "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.5855576084487!2d81.81211028222893!3d25.452115819656534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399acb3484475f1f%3A0x2206e2c9e3777d3!2sJamclef%20Academy%20of%20Music!5e0!3m2!1sen!2sin!4v1798129644144!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
         "description": {
-          "en": "Jaymala and the sacred wedding pheras at 3:00 PM.",
-          "hi": "अपराह्न 3:00 बजे जयमाला एवं फेरे।"
+          "en": "Jaymala and the sacred wedding ritual at 3:00 PM.",
+          "hi": "अपराह्न 3:00 बजे जयमाला एवं विवाह की रस्में।"
         },
         "dress": {
           "en": "Traditional festive attire",
@@ -262,10 +262,10 @@
         "start": "19:00",
         "end": "21:00",
         "venue": {
-          "en": "Shambhoo Barrack, Prayagraj",
-          "hi": "शंभू बैरिक, प्रयागराज"
+          "en": "1 A Shambhoo Barrack, Prayagraj",
+          "hi": "1 A शंभू बैरिक, प्रयागराज"
         },
-        "address": "Shambhoo Barrack, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
+        "address": "1 A Shambhoo Barrack, Prayagraj, near High Court, Prayagraj, Uttar Pradesh, India",
         "embeddedMap": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.5855576084487!2d81.81211028222893!3d25.452115819656534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399acb3484475f1f%3A0x2206e2c9e3777d3!2sJamclef%20Academy%20of%20Music!5e0!3m2!1sen!2sin!4v1798129644144!5m2!1sen!2sin\" width=\"400\" height=\"300\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
         "description": {
           "en": "Wedding celebrations begin at 7:00 PM.",

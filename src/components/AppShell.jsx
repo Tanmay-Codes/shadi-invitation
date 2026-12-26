@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Volume2, VolumeX } from 'lucide-react'
 import details from '@details'
 import { LangContext, makeT } from '@/lib/i18n'
+import { themeArt } from '@/lib/assets'
 import musicTrack from '@/assets/music/music-1.mp3'
 import IntroDoor from '@/components/IntroDoor'
 import Hero from '@/components/Hero'
@@ -15,6 +16,9 @@ import { cn } from '@/lib/utils'
 
 export default function AppShell() {
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'hi')
+  const [introVideoReady, setIntroVideoReady] = useState(false)
+  const [introFailed, setIntroFailed] = useState(false)
+  const [heroAssetsReady, setHeroAssetsReady] = useState(false)
   const [inviteReady, setInviteReady] = useState(false) // mounted under door
   const [contentEnter, setContentEnter] = useState(false) // synced fade/zoom with door
   const [introGone, setIntroGone] = useState(false)
@@ -64,6 +68,57 @@ export default function AppShell() {
   }, [])
 
   useEffect(() => {
+    if (!introVideoReady) return undefined
+
+    let active = true
+    const loadImage = (src, priority = 'low') => new Promise((resolve) => {
+      const image = new Image()
+      image.decoding = 'async'
+      image.fetchPriority = priority
+      image.onload = async () => {
+        try { await image.decode() } catch {}
+        resolve()
+      }
+      image.onerror = resolve
+      image.src = src
+      if (image.complete) resolve()
+    })
+
+    Promise.all([
+      loadImage(themeArt.heroSky, 'high'),
+      loadImage(themeArt.heroFront, 'high'),
+      loadImage(themeArt.ganesh, 'high'),
+    ]).then(() => {
+      if (active) setHeroAssetsReady(true)
+    })
+
+    return () => { active = false }
+  }, [introVideoReady])
+
+  useEffect(() => {
+    if (!heroAssetsReady) return undefined
+    const warmThemeImages = () => {
+      Object.values(themeArt)
+        .filter((src) => typeof src === 'string' && /\.(?:webp|png|jpe?g)(?:$|\?)/i.test(src))
+        .filter((src) => ![themeArt.heroSky, themeArt.heroFront, themeArt.ganesh].includes(src))
+        .forEach((src) => {
+          const image = new Image()
+          image.decoding = 'async'
+          image.fetchPriority = 'low'
+          image.src = src
+        })
+    }
+    const hasRequestIdle = typeof window.requestIdleCallback === 'function'
+    const id = hasRequestIdle
+      ? window.requestIdleCallback(warmThemeImages, { timeout: 1800 })
+      : window.setTimeout(warmThemeImages, 900)
+    return () => {
+      if (hasRequestIdle && window.cancelIdleCallback) window.cancelIdleCallback(id)
+      else window.clearTimeout(id)
+    }
+  }, [heroAssetsReady])
+
+  useEffect(() => {
     // Lock page scroll only while the door is up; clear both axes so sticky works
     if (introGone) {
       document.body.style.removeProperty('overflow')
@@ -79,11 +134,31 @@ export default function AppShell() {
 
       {!introGone && (
         <IntroDoor
+          onVideoReady={() => setIntroVideoReady(true)}
+          onVideoError={setIntroFailed}
+          canOpen={introVideoReady && heroAssetsReady}
           onReveal={() => setInviteReady(true)}
           onContentEnter={() => setContentEnter(true)}
           onOpen={() => setIntroGone(true)}
           onStartMusic={startMusic}
         />
+      )}
+
+      {!(introVideoReady && heroAssetsReady) && !introGone && (
+        <div className="rp-boot" role="status" aria-live="polite">
+          <img src={themeArt.ganesh} alt="" aria-hidden="true" />
+          <span className="rp-boot__spinner" aria-hidden="true" />
+          <p>{introFailed
+            ? t({ en: 'The intro video could not load. Check your connection and retry.', hi: 'वीडियो लोड नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।' })
+            : !introVideoReady
+              ? t({ en: 'Downloading the intro video…', hi: 'परिचय वीडियो डाउनलोड हो रहा है…' })
+              : t({ en: 'Preparing the first screen…', hi: 'पहली स्क्रीन तैयार हो रही है…' })}</p>
+          {introFailed && (
+            <button type="button" className="rp-boot__retry" onClick={() => window.location.reload()}>
+              {t({ en: 'Retry', hi: 'फिर कोशिश करें' })}
+            </button>
+          )}
+        </div>
       )}
 
       <div className="rp-shell">

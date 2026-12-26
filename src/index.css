@@ -313,6 +313,48 @@ html[lang="hi"] .font-caps { letter-spacing: 0; text-transform: none; }
   background: transparent;
   transition: opacity .55s ease;
 }
+.rp-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .9rem;
+  background: #faf6f1;
+  color: #6e2418;
+  text-align: center;
+}
+.rp-boot > img {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+}
+.rp-boot p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  max-width: min(28rem, calc(100vw - 2rem));
+}
+.rp-boot__retry {
+  padding: .55rem 1rem;
+  border: 1px solid #b8863b;
+  border-radius: 999px;
+  background: #fffaf5;
+  color: #6e2418;
+  font: inherit;
+  cursor: pointer;
+}
+.rp-boot__spinner {
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 2px solid rgb(184 134 59 / .24);
+  border-top-color: #b8863b;
+  border-radius: 50%;
+  animation: rp-boot-spin .9s linear infinite;
+}
+@keyframes rp-boot-spin { to { transform: rotate(360deg); } }
 .rp-intro__frame {
   position: relative;
   width: 100%;
@@ -334,11 +376,38 @@ html[lang="hi"] .font-caps { letter-spacing: 0; text-transform: none; }
   object-position: center top;
 }
 .rp-intro__video { opacity: 0; }
-.rp-intro.is-playing .rp-intro__video { opacity: 1; }
-.rp-intro.is-playing .rp-intro__poster { opacity: 0; transition: opacity .25s ease; }
-.rp-intro.is-playing .rp-intro__frame {
+.rp-intro.is-video-playing .rp-intro__video { opacity: 1; }
+.rp-intro.is-video-playing .rp-intro__poster { opacity: 0; transition: opacity .25s ease; }
+.rp-intro.is-video-playing .rp-intro__frame {
   /* subtle zoom with the door video so it meets the invite underneath */
   transform: scale(1.045);
+}
+.rp-intro__buffer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  transform: translate(-50%, -50%);
+  padding: .65rem .9rem;
+  border: 1px solid rgb(184 134 59 / .45);
+  border-radius: 999px;
+  background: rgb(250 246 241 / .92);
+  color: #6e2418;
+  font-size: .85rem;
+  white-space: nowrap;
+  box-shadow: 0 5px 18px rgb(40 20 10 / .16);
+}
+.rp-intro__buffer span {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 1rem;
+  border: 2px solid rgb(184 134 59 / .25);
+  border-top-color: #b8863b;
+  border-radius: 50%;
+  animation: rp-boot-spin .8s linear infinite;
 }
 .rp-intro.is-fading {
   pointer-events: none;
@@ -1649,6 +1718,8 @@ html[lang="hi"] .rp-lantern__wish {
   .rp-intro,
   .rp-intro__frame,
   .rajasthan-palace { transition: none !important; }
+  .rp-boot__spinner { animation: none; }
+  .rp-intro__buffer span { animation: none; }
   .rajasthan-palace { opacity: 1; transform: none; }
   .rp-hero.is-open .rp-hero__item {
     animation: none;
